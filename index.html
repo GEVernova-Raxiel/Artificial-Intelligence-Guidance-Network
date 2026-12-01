@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Guidance Network | GE Vernova – Electrification Business (Power Transformers)</title>
+<style>
+  :root{
+    --teal-900:#00322f;
+    --teal-800:#004540;
+    --teal-700:#005a52;
+    --teal-600:#006b61;
+    --lime:#c8ff00;
+    --lime-soft:#e4ff7a;
+    --teams:#5b5fc7;
+    --teams-dark:#4a4eb0;
+    --bg:#fafafa;
+    --surface:#ffffff;
+    --surface-2:#eef0f0;
+    --text:#14211f;
+    --muted:#5d6b69;
+    --border:#dfe4e3;
+    --shadow:0 6px 24px rgba(0,50,47,.10);
+    --footer:#1f1f1f;
+  }
+  [data-theme="dark"]{
+    --bg:#0c1514;
+    --surface:#121f1e;
+    --surface-2:#1a2c2a;
+    --text:#e8f1ef;
+    --muted:#93a8a5;
+    --border:#243735;
+    --shadow:0 6px 24px rgba(0,0,0,.4);
+    --footer:#070d0c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.45;
+    min-height:100vh;display:flex;flex-direction:column;
+    transition:background .3s,color .3s;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none}
+
+  /* ============ HEADER ============ */
+  .hero{
+    background:linear-gradient(135deg,var(--teal-900) 0%,var(--teal-800) 45%,#0a5b4a 100%);
+    color:#fff;border-top:3px solid var(--lime);position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(200,255,0,.10),transparent 65%);pointer-events:none;
+  }
+  .hero-top{
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;
+    padding:20px 36px 18px;position:relative;z-index:1;
+  }
+  .brand .name{display:flex;align-items:center;gap:10px;font-size:1.9rem;font-weight:800;color:var(--lime-soft);letter-spacing:.3px}
+  .brand .name svg{width:30px;height:30px;flex:none;filter:drop-shadow(0 0 8px rgba(255,140,0,.5))}
+  .brand .name .dot{color:var(--lime);margin:0 2px}
+  .brand .biz{font-size:.95rem;color:#b9d1cd;margin-top:2px}
+  .brand .hub{font-size:1.05rem;font-weight:800;color:var(--lime);margin-top:2px}
+  .page-title{
+    text-align:center;font-size:clamp(1.7rem,3.4vw,2.7rem);font-weight:900;letter-spacing:.5px;text-transform:uppercase;line-height:1.1;
+  }
+  .page-title span{color:var(--lime)}
+  .top-actions{display:flex;justify-content:flex-end}
+  .theme-btn{
+    width:52px;height:52px;border-radius:12px;font-size:1.5rem;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;transition:.2s;
+  }
+  .theme-btn:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
+
+    }
+    const p = document.createElement("button");
+    p.className = "pill"; p.dataset.dept = d.name; p.textContent = d.name;
+    p.onclick = ()=> setDept(d.name);
+    pills.appendChild(p);
+  });
+}
+function setDept(name){
+  activeDept = name;
+  document.querySelectorAll("[data-dept]").forEach(el=>{
+    el.classList.toggle("active", el.dataset.dept === name);
+  });
+  render();
+}
+
+/* ---------- Render use cases ---------- */
+function render(){
+  const q = $("searchInput").value.trim().toLowerCase();
+  const list = USE_CASES.filter(u=>
+    (activeDept==="All" || u.department===activeDept) &&
+    (!q || (u.title+" "+u.description+" "+u.department).toLowerCase().includes(q))
+  );
+  const grid = $("ucGrid");
+  grid.className = "grid" + (view==="list" ? " list" : "");
+  $("ucTitle").textContent = activeDept==="All" ? "All Departments" : activeDept;
+  $("ucCount").textContent = `${list.length} use case${list.length===1?"":"s"}`;
+
+  if(!list.length){
+    const noData = USE_CASES.length === 0;
+    grid.className = "";
+    grid.innerHTML = `
+      <div class="empty">
+        <div class="ico">${noData ? "🚧" : "🔎"}</div>
+        <h3>${noData ? "Use cases coming soon" : "No matching use cases"}</h3>
+        <p>${noData
+          ? `The ${activeDept==="All" ? "AI Guidance Network" : activeDept} space is ready and waiting. Use cases will be added here as they are built and published.`
+          : "Try a different keyword or select another department."}</p>
+        <a class="btn btn-lime" href="mailto:${EMAIL}?subject=AI%20Guidance%20Network%20-%20Share%20Your%20Idea">💬 Share Your Idea</a>
+      </div>`;
+  } else {
+    grid.innerHTML = list.map(u=>`
+      <article class="card">
+        <div class="card-body">
+          <div class="tag">${u.department}</div>
+          <h3>${u.title}</h3>
+          <p>${u.description}</p>
+        </div>
+        <span class="live ${u.status==="Live"?"":"dev"}">${u.status||"In Development"}</span>
+        <a class="open" href="${u.link||"#"}" target="_blank" rel="noopener">Open →</a>
+      </article>`).join("");
+  }
+  $("statCases").textContent = `${USE_CASES.length} Use Cases`;
+  $("statLive").textContent = `${USE_CASES.filter(u=>u.status==="Live").length} Live`;
+  $("statDepts").textContent = `${DEPARTMENTS.length-1} Departments`;
+}
+
+$("searchInput").addEventListener("input", render);
+$("gridBtn").onclick = ()=>{view="grid";$("gridBtn").classList.add("active");$("listBtn").classList.remove("active");render()};
+$("listBtn").onclick = ()=>{view="list";$("listBtn").classList.add("active");$("gridBtn").classList.remove("active");render()};
+
+/* ---------- Theme ---------- */
+function applyTheme(t){
+  document.documentElement.dataset.theme = t;
+  $("themeBtn").textContent = t==="dark" ? "☀️" : "🌙";
+  try{localStorage.setItem("agn-theme",t)}catch(e){}
+}
+$("themeBtn").onclick = ()=> applyTheme(document.documentElement.dataset.theme==="dark" ? "light" : "dark");
+try{const s=localStorage.getItem("agn-theme"); if(s) applyTheme(s)}catch(e){}
+
+/* ---------- Carousel ---------- */
+let idx = 1;
+const track = $("track"), stage = $("stage"), dotsEl = $("dots");
+function buildSlides(){
+  track.innerHTML = SLIDES.map((s,i)=>`
+    <div class="slide ${s.g}">
+      <div class="s-count">${String(i+1).padStart(2,"0")} / ${String(SLIDES.length).padStart(2,"0")}</div>
+      ${s.isNew?'<div class="s-new">NEW</div>':''}
+      <h3>${s.title}</h3>
+      <div class="sub">${s.sub}</div>
+      <div class="desc">${s.desc}</div>
+      <div class="s-art" aria-hidden="true">${s.art}</div>
+      <a class="explore" href="${TEAMS_LINK}" target="_blank" rel="noopener">Explore →</a>
+      <div class="progress"></div>
+    </div>`).join("");
+  dotsEl.innerHTML = SLIDES.map((_,i)=>`<button class="dot" aria-label="Go to slide ${i+1}" data-i="${i}"></button>`).join("");
+  dotsEl.querySelectorAll(".dot").forEach(d=>d.onclick=()=>go(+d.dataset.i));
+  track.querySelectorAll(".slide").forEach(sl=>{
+    sl.addEventListener("animationend", e=>{ if(e.animationName==="fill" && sl.classList.contains("active")) go(idx+1); });
+  });
+}
+function layout(){
+  const slides = track.children, W = stage.clientWidth;
+  const sw = Math.min(W*0.62, 660), gap = 28;
+  [...slides].forEach(s=> s.style.width = sw+"px");
+  const offset = W/2 - sw/2 - idx*(sw+gap);
+  track.style.transform = `translateX(${offset}px)`;
+}
+function go(i){
+  idx = (i + SLIDES.length) % SLIDES.length;
+  const slides = [...track.children];
+  slides.forEach(s=>{ s.classList.remove("active"); });
+  void track.offsetWidth; // restart progress animation
+  slides[idx].classList.add("active");
+  dotsEl.querySelectorAll(".dot").forEach((d,k)=>d.classList.toggle("active",k===idx));
+  layout();
+}
+$("prevBtn").onclick = ()=>go(idx-1);
+$("nextBtn").onclick = ()=>go(idx+1);
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowLeft") go(idx-1);
+  if(e.key==="ArrowRight") go(idx+1);
+});
+let touchX=null;
+stage.addEventListener("touchstart",e=>{touchX=e.touches[0].clientX;stage.classList.add("paused")},{passive:true});
+stage.addEventListener("touchend",e=>{
+  if(touchX!==null){const dx=e.changedTouches[0].clientX-touchX; if(Math.abs(dx)>50) go(idx+(dx<0?1:-1));}
+  touchX=null; stage.classList.remove("paused");
+});
+window.addEventListener("resize",layout);
+
+/* ---------- Init ---------- */
+$("year").textContent = new Date().getFullYear();
+buildDeptUI();
+setDept("All");
+buildSlides();
+go(1);
+</script>
+</body>
+</html>
