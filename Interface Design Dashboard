@@ -1,4 +1,6 @@
-<html lang="en" data-theme="light"><head>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Guidance Network | GE Vernova – Electrification Business (Power Transformers)</title>
@@ -268,7 +270,7 @@
   <div class="hero-top">
     <div class="brand">
       <div class="name">
-        <svg viewBox="0 0 24 32" aria-hidden="true"><defs><linearGradient id="bolt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb300"></stop><stop offset="1" stop-color="#ff5722"></stop></linearGradient></defs><path d="M14 0 2 18h8l-3 14L22 12h-8z" fill="url(#bolt)"></path></svg>
+        <svg viewBox="0 0 24 32" aria-hidden="true"><defs><linearGradient id="bolt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb300"/><stop offset="1" stop-color="#ff5722"/></linearGradient></defs><path d="M14 0 2 18h8l-3 14L22 12h-8z" fill="url(#bolt)"/></svg>
         GE Vernova <span class="dot">•</span><span aria-hidden="true">🏭</span>
       </div>
       <div class="biz">Electrification Business (Power Transformers)</div>
@@ -291,16 +293,16 @@
     </div>
   </div>
 
-  <nav class="dept-cloud" id="deptCloud" aria-label="Departments"><button class="chip-dark active" data-dept="Finance"><span>💰</span>Finance</button><button class="chip-dark" data-dept="Sales"><span>📈</span>Sales</button><button class="chip-dark" data-dept="Power Sensing Engineering"><span>📡</span>Power Sensing Engineering</button><button class="chip-dark" data-dept="Capacitors Engineering"><span>🔋</span>Capacitors Engineering</button><button class="chip-dark" data-dept="Quality"><span>🔍</span>Quality</button><button class="chip-dark" data-dept="Project Management"><span>📋</span>Project Management</button><button class="chip-dark" data-dept="EHS"><span>🛡️</span>EHS</button><button class="chip-dark" data-dept="Lean"><span>♻️</span>Lean</button><button class="chip-dark" data-dept="Safety"><span>⛑️</span>Safety</button><button class="chip-dark" data-dept="Documentation"><span>📄</span>Documentation</button><button class="chip-dark" data-dept="Trainings"><span>🎓</span>Trainings</button><button class="chip-dark" data-dept="Human Resource"><span>👥</span>Human Resource</button><button class="chip-dark" data-dept="Management Leaders"><span>🧭</span>Management Leaders</button></nav>
+  <nav class="dept-cloud" id="deptCloud" aria-label="Departments"></nav>
 </header>
 
 <!-- ================= TOOLBAR ================= -->
 <section class="toolbar" aria-label="Search and filters">
   <label class="search">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="searchInput" type="search" placeholder="Search use cases…" autocomplete="off">
   </label>
-  <div class="filters" id="filterPills" role="tablist"><button class="pill" data-dept="All">All</button><button class="pill active" data-dept="Finance">Finance</button><button class="pill" data-dept="Sales">Sales</button><button class="pill" data-dept="Power Sensing Engineering">Power Sensing Engineering</button><button class="pill" data-dept="Capacitors Engineering">Capacitors Engineering</button><button class="pill" data-dept="Quality">Quality</button><button class="pill" data-dept="Project Management">Project Management</button><button class="pill" data-dept="EHS">EHS</button><button class="pill" data-dept="Lean">Lean</button><button class="pill" data-dept="Safety">Safety</button><button class="pill" data-dept="Documentation">Documentation</button><button class="pill" data-dept="Trainings">Trainings</button><button class="pill" data-dept="Human Resource">Human Resource</button><button class="pill" data-dept="Management Leaders">Management Leaders</button></div>
+  <div class="filters" id="filterPills" role="tablist"></div>
   <div class="view-toggle">
     <button class="vbtn active" id="gridBtn" title="Grid view" aria-label="Grid view">▦</button>
     <button class="vbtn" id="listBtn" title="List view" aria-label="List view">☰</button>
@@ -313,16 +315,10 @@
   <section id="useCases">
     <div class="section-head">
       <span class="status"></span>
-      <h2 id="ucTitle">Finance</h2>
+      <h2 id="ucTitle">All Departments</h2>
       <span class="count-badge" id="ucCount">0 use cases</span>
     </div>
-    <div class="" id="ucGrid">
-      <div class="empty">
-        <div class="ico">🚧</div>
-        <h3>Use cases coming soon</h3>
-        <p>The Finance space is ready and waiting. Use cases will be added here as they are built and published.</p>
-        <a class="btn btn-lime" href="mailto:Raxiel.RamirezCordoba@gevernova.com?subject=AI%20Guidance%20Network%20-%20Share%20Your%20Idea">💬 Share Your Idea</a>
-      </div></div>
+    <div class="grid" id="ucGrid"></div>
   </section>
 
   <!-- Training Slideshow -->
@@ -335,106 +331,16 @@
 
     <div class="stage" id="stage">
       <button class="arrow prev" id="prevBtn" aria-label="Previous slide">◀</button>
-      <div class="viewport"><div class="track" id="track" style="transform: translateX(-3082.01px);">
-    <div class="slide g1" style="width: 626.82px;">
-      <div class="s-count">01 / 09</div>
-      <div class="s-new">NEW</div>
-      <h3>Getting Started with AMP</h3>
-      <div class="sub">Your first steps in the GE Vernova AI tool</div>
-      <div class="desc">Learn the interface, start your first chat and discover what AMP can do for your daily work.</div>
-      <div class="s-art" aria-hidden="true">🚀</div>
-      <a class="explore" href="https://teams.microsoft.com/l/chat/0/0?users=260013586@ge.com" target="_blank" rel="noopener">Explore →</a>
-      <div class="progress"></div>
-    </div>
-    <div class="slide g2" style="width: 626.82px;">
-      <div class="s-count">02 / 09</div>
-      <div class="s-new">NEW</div>
-      <h3>Which LLM to Select</h3>
-      <div class="sub">Pick the right model for your AI use case</div>
-      <div class="desc">A practical guide to selecting the best Large Language Model when building AI solutions.</div>
-      <div class="s-art" aria-hidden="true">⚡</div>
-      <a class="explore" href="https://teams.microsoft.com/l/chat/0/0?users=260013586@ge.com" target="_blank" rel="noopener">Explore →</a>
-      <div class="progress"></div>
-    </div>
-    <div class="slide g3" style="width: 626.82px;">
-      <div class="s-count">03 / 09</div>
-      
-      <h3>How to Create an Agent</h3>
-      <div class="sub">Step-by-step guide to building your first AI Agent</div>
-      <div class="desc">Everything you need to design, configure and deploy an AI Agent on AMP.</div>
-      <div class="s-art" aria-hidden="true">🤖</div>
-      <a class="explore" href="https://teams.microsoft.com/l/chat/0/0?users=260013586@ge.com" target="_blank" rel="noopener">Explore →</a>
-      <div class="progress"></div>
-    </div>
-    <div class="slide g4" style="width: 626.82px;">
-      <div class="s-count">04 / 09</div>
-      
-      <h3>Prompt Engineering Basics</h3>
-      <div class="sub">Write prompts that get better answers</div>
-      <div class="desc">Techniques for clear instructions, context, examples and output formatting.</div>
-      <div class="s-art" aria-hidden="true">✍️</div>
-      <a class="explore" href="https://teams.microsoft.com/l/chat/0/0?users=260013586@ge.com" target="_blank" rel="noopener">Explore →</a>
-      <div class="progress"></div>
-    </div>
-    <div class="slide g5" style="width: 626.82px;">
-      <div class="s-count">05 / 09</div>
-      
-      <h3>Connecting Your Data &amp; Files</h3>
-      <div class="sub">Ground AI answers in your own documents</div>
-      <div class="desc">Upload files, build knowledge bases and get cited, trustworthy responses.</div>
-      <div class="s-art" aria-hidden="true">📂</div>
-      <a class="explore" href="https://teams.microsoft.com/l/chat/0/0?users=260013586@ge.com" target="_blank" rel="noopener">Explore →</a>
-      <div class="progress"></div>
-    </div>
-    <div class="slide g6 active" style="width: 626.82px;">
-      <div class="s-count">06 / 09</div>
-      
-      <h3>Responsible AI &amp; Data Privacy</h3>
-      <div class="sub">Use AI safely and compliantly</div>
-      <div class="desc">Understand what data is safe to share and how to follow company AI guidelines.</div>
-      <div class="s-art" aria-hidden="true">🔒</div>
-      <a class="explore" href="https://teams.microsoft.com/l/chat/0/0?users=260013586@ge.com" target="_blank" rel="noopener">Explore →</a>
-      <div class="progress"></div>
-    </div>
-    <div class="slide g7" style="width: 626.82px;">
-      <div class="s-count">07 / 09</div>
-      
-      <h3>Chat vs. Agent</h3>
-      <div class="sub">Know exactly which one fits your need</div>
-      <div class="desc">Understand the differences between a simple Chat and an Agent with tools and workflows.</div>
-      <div class="s-art" aria-hidden="true">🧩</div>
-      <a class="explore" href="https://teams.microsoft.com/l/chat/0/0?users=260013586@ge.com" target="_blank" rel="noopener">Explore →</a>
-      <div class="progress"></div>
-    </div>
-    <div class="slide g8" style="width: 626.82px;">
-      <div class="s-count">08 / 09</div>
-      
-      <h3>Build Your First Use Case</h3>
-      <div class="sub">From idea to working solution</div>
-      <div class="desc">A guided path to scope, build, test and document a department use case.</div>
-      <div class="s-art" aria-hidden="true">🛠️</div>
-      <a class="explore" href="https://teams.microsoft.com/l/chat/0/0?users=260013586@ge.com" target="_blank" rel="noopener">Explore →</a>
-      <div class="progress"></div>
-    </div>
-    <div class="slide g9" style="width: 626.82px;">
-      <div class="s-count">09 / 09</div>
-      
-      <h3>Share &amp; Publish Your Use Case</h3>
-      <div class="sub">Bring your solution to the AI Guidance Network</div>
-      <div class="desc">Learn how to submit, document and showcase your use case for other teams.</div>
-      <div class="s-art" aria-hidden="true">📣</div>
-      <a class="explore" href="https://teams.microsoft.com/l/chat/0/0?users=260013586@ge.com" target="_blank" rel="noopener">Explore →</a>
-      <div class="progress"></div>
-    </div></div></div>
+      <div class="viewport"><div class="track" id="track"></div></div>
       <button class="arrow next" id="nextBtn" aria-label="Next slide">▶</button>
-      <div class="dots" id="dots"><button class="dot" aria-label="Go to slide 1" data-i="0"></button><button class="dot" aria-label="Go to slide 2" data-i="1"></button><button class="dot" aria-label="Go to slide 3" data-i="2"></button><button class="dot" aria-label="Go to slide 4" data-i="3"></button><button class="dot" aria-label="Go to slide 5" data-i="4"></button><button class="dot active" aria-label="Go to slide 6" data-i="5"></button><button class="dot" aria-label="Go to slide 7" data-i="6"></button><button class="dot" aria-label="Go to slide 8" data-i="7"></button><button class="dot" aria-label="Go to slide 9" data-i="8"></button></div>
+      <div class="dots" id="dots"></div>
     </div>
   </section>
 </main>
 
 <!-- ================= FOOTER ================= -->
 <footer>
-  <div>© <span id="year">2026</span> GE Vernova and/or its affiliates. All rights reserved.</div>
+  <div>© <span id="year">2025</span> GE Vernova and/or its affiliates. All rights reserved.</div>
   <div class="owner">
     <b>Owner: Raxiel Ramirez Cordoba</b>
     <a class="btn btn-teams" href="https://teams.microsoft.com/l/chat/0/0?users=260013586@ge.com" target="_blank" rel="noopener"><span class="t-badge">T</span> Chat on Teams</a>
@@ -628,5 +534,5 @@ setDept("All");
 buildSlides();
 go(1);
 </script>
-
-</body></html>
+</body>
+</html>
