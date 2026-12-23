@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#002829">
 <title>AI Guidance Network | GE Vernova – Electrification Business (Power Transformers)</title>
-<meta name="description" content="Ready-to-use AI toolkits and AMP training topics for 13 departments in the Electrification Business.">
+<meta name="description" content="AI Guidance Network for the GE Vernova Electrification Business (Power Transformers).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23002829'/%3E%3Cpath d='M9 5v22' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M14 8h11M14 14h11M14 20h7' stroke='%23c8ff08' stroke-width='4'/%3E%3C/svg%3E">
 <!--
   HOW THIS PAGE IS BUILT
   1. Content: toolkits, guides, departments and page settings live in one JSON block (id="content").
      If a file named content.json sits next to this page, it is used instead of that block.
+     A section shows on the page once it has something in it and its switch is on.
      Edit everything on the page itself: open "Manage content" in the footer, then publish content.json.
   2. Look: every color is a token in :root, taken from gevernova.com. The particle backgrounds are drawn by code (Flow).
   3. The logo and the film load from gevernova.com. Change the film in Manage content, under Page.
@@ -352,6 +353,15 @@ dialog::backdrop{background:rgba(0,40,41,.78)}
 #cmd{position:fixed}#cmd .find input{padding-right:48px}
 @media (hover:none){#cmd .foot{display:none}}
 @media (max-height:520px){.sheet{position:static}}
+/* Nothing to search yet: the search button is hidden, so close the gap it leaves */
+#cmdOpen[hidden]+#menuBtn{margin-left:auto}
+@media (min-width:981px){#nav:has(+#cmdOpen[hidden]){margin-right:-13px}}
+/* The draft bar never covers the opening screen's buttons */
+body.has-draft .hero{min-height:max(620px,calc(min(100svh,1200px) - var(--draft,0px)))}
+/* A section that holds only a few items */
+@media (min-width:761px){.shelf{min-height:460px}.guides:has(>.guide:only-child){grid-template-columns:minmax(0,1fr)}}
+.track-now{display:block;font-size:1.06rem}
+.track-now b{font-size:inherit;color:#fff;font-weight:600}
 /* ==== Content manager ====
    Three grounds: deep evergreen for the menu, flat evergreen with the lime line for the heading, white for the work. */
 #manage{--m-gut:clamp(16px,2.8vw,40px);--m-line:var(--evergreen-300);--m-control:var(--evergreen-600);display:grid;grid-template-columns:248px minmax(0,1fr);align-items:start;min-height:100vh;min-height:100dvh;background:#fff;overflow-wrap:anywhere}
@@ -442,6 +452,22 @@ dialog::backdrop{background:rgba(0,40,41,.78)}
 #manage .m-stock :is(th,td):last-child{padding-right:0}
 #manage .m-stock>p{margin-top:8px;padding-top:8px;border-top:1px solid var(--m-line)}
 
+#manage .m-starts li{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.2fr) 214px;gap:6px 28px;align-items:center;padding:24px 0;border-top:1px solid var(--m-line)}
+#manage .m-starts li:last-child{border-bottom:1px solid var(--m-line)}
+#manage .m-starts h3{font-size:1.7rem;color:var(--evergreen)}
+
+/* ---- A list with nothing in it yet ---- */
+#manage .m-first{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 56px}
+#manage .m-slide{--focus:var(--lime);display:flex;align-items:flex-end;min-height:clamp(340px,58vh,560px);padding:32px 36px 0;background:var(--deep);color:#fff;position:relative;overflow:hidden}
+#manage .m-slide::before{content:"";position:absolute;inset:-46% 0 46%;background:var(--m-drift) 100% 100%/cover no-repeat}
+#manage .m-slide>div{position:relative;padding:0 0 44px 24px;border-left:2px solid var(--lime)}
+#manage .m-slide h2.head{max-width:11em;font-size:clamp(2.1rem,3.7vw,3.5rem);color:var(--lime)}
+#manage .m-slide p{max-width:44ch;margin:18px 0 24px;font-size:1.1rem}
+#manage .m-first dl{margin-top:14px}
+#manage .m-first dl>div{padding:15px 0;border-top:1px solid var(--m-line)}
+#manage .m-first dt{font-weight:600}
+#manage .m-first dd{color:var(--grey)}
+
 /* ---- Lists ---- */
 #manage .m-bar{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 #manage .m-search{position:relative;flex:0 1 380px;min-width:0}
@@ -530,6 +556,9 @@ dialog::backdrop{background:rgba(0,40,41,.78)}
 #manage .m-open-copy .head{font-size:clamp(1.3rem,9.6cqw,5rem);color:var(--lime)}
 #manage .m-open-copy #mpTag{margin-top:2.6cqw;font-size:clamp(.8rem,3.1cqw,1.5rem);font-weight:600;line-height:1.35}
 #manage .m-open-copy #mpIntro{margin-top:1.4cqw;font-size:clamp(.72rem,2.4cqw,1.1rem);line-height:1.45;color:var(--evergreen-200)}
+#manage .m-open-do{display:flex;gap:1.6cqw;margin-top:2.8cqw;font-size:clamp(.62rem,2.1cqw,.95rem);font-weight:600}
+#manage .m-open-do span{padding:1.1cqw 2.4cqw;border:1px solid rgba(255,255,255,.75);border-radius:2px}
+#manage .m-open-do.m-lead span:first-child{background:var(--lime);border-color:var(--lime);color:var(--deep)}
 #manage .m-film{margin-top:10px;color:var(--grey);font-size:.92rem}
 #manage .m-switches li{display:grid;grid-template-columns:minmax(0,1fr) auto 46px;gap:0 14px;align-items:center;padding:11px 0;border-top:1px solid var(--m-line)}
 #manage .m-switches li:first-child{border-top:0;padding-top:0}
@@ -569,6 +598,7 @@ dialog::backdrop{background:rgba(0,40,41,.78)}
   #manage .m-cols2>.m-block+.m-block,#manage .m-cols2>.m-stock{margin-top:0}
 }
 @media (max-width:940px){
+  #manage .m-first{grid-template-columns:minmax(0,1fr);gap:32px 0}
   #manage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
   #manage .m-side{position:relative;height:auto;overflow:visible;z-index:20}
   #manage .m-side::before{display:none}
@@ -590,6 +620,10 @@ dialog::backdrop{background:rgba(0,40,41,.78)}
   #manage .m-extra section:first-child{padding:0;border:0}
 }
 @media (max-width:720px){
+  #manage .m-starts li{grid-template-columns:minmax(0,1fr);gap:8px 0;padding:20px 0 22px}
+  #manage .m-starts .btn{justify-self:start;margin-top:6px}
+  #manage .m-slide{min-height:380px;margin:-22px calc(var(--m-gut)*-1) 0;padding:28px var(--m-gut) 0}
+  #manage .m-slide>div{padding:0 0 32px 18px}
   #manage :where(input:not([type=checkbox],[type=radio]),textarea,select){font-size:16px}
   #manage .m-band{flex-direction:column;align-items:stretch;gap:0;padding-top:20px}
   #manage .m-title{padding-bottom:0;margin-bottom:18px}
@@ -648,7 +682,7 @@ dialog::backdrop{background:rgba(0,40,41,.78)}
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 </svg>
-<a class="skip" href="#toolkits" id="skip">Skip to the toolkits</a>
+<a class="skip" href="#connect" id="skip">Skip to the content</a>
 
 <div id="site">
 <header class="top" id="topbar">
@@ -676,7 +710,7 @@ dialog::backdrop{background:rgba(0,40,41,.78)}
       <div class="hang">
         <p class="lead" id="tagline"></p>
         <p class="how" id="intro"></p>
-        <div class="row"><a class="btn primary" href="#toolkits" data-section="toolkits">Open a toolkit</a><a class="btn line" href="#connect" data-section="connect">Share your idea</a></div>
+        <div class="row"><a class="btn primary" href="#toolkits" data-section="toolkits">Open a toolkit</a><a class="btn line" href="#connect" data-section="connect" id="heroIdea">Share your idea</a></div>
       </div>
     </div>
     <div class="reel" id="reel" hidden>
@@ -688,7 +722,7 @@ dialog::backdrop{background:rgba(0,40,41,.78)}
   <section class="sec kits" id="toolkits" data-part="toolkits">
     <canvas data-flow="loop" aria-hidden="true"></canvas>
     <div class="wrap slide">
-      <h2 class="head">Toolkits<br>ready to use</h2>
+      <h2 class="head">Toolkits</h2>
       <div class="hang">
         <div class="wall head" id="wall" role="group" aria-label="Choose a department"></div>
         <div class="desk" id="bench">
@@ -711,7 +745,6 @@ dialog::backdrop{background:rgba(0,40,41,.78)}
     <div class="wrap slide">
       <h2 class="head">Use cases</h2>
       <div class="hang">
-        <p class="lead">This is the home for AI solutions built by our own teams. Each one moves through five stages, from a first idea to a tool the team uses every day.</p>
         <div class="stages" id="stages" role="group" aria-label="Filter use cases by stage"></div>
         <div id="ucList" aria-live="polite"></div>
       </div>
@@ -720,7 +753,7 @@ dialog::backdrop{background:rgba(0,40,41,.78)}
 
   <section class="sec training" id="training" data-part="training">
     <div class="wrap slide">
-      <h2 class="head">Training<br>on AMP</h2>
+      <h2 class="head">Training</h2>
       <div class="hang">
         <div class="track" id="track"></div>
         <ol class="guides" id="guides"></ol>
@@ -734,7 +767,7 @@ dialog::backdrop{background:rgba(0,40,41,.78)}
       <h2 class="head">Share<br>your idea</h2>
       <div class="hang two">
         <div class="who">
-          <p class="lead">Tell us what slows your team down. You do not need a solution yet, only a clear problem.</p>
+          <p class="lead">Reach out by email, or message on Teams.</p>
           <p>Raxiel Ramirez Cordoba</p>
           <a class="link" data-mail href="#">Raxiel.RamirezCordoba@gevernova.com</a>
           <a class="link" data-teams href="#" target="_blank" rel="noopener">Chat on Teams <svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
@@ -770,7 +803,7 @@ dialog::backdrop{background:rgba(0,40,41,.78)}
   <p class="foot">Up and Down to move, Enter to open, Esc to close</p>
 </dialog>
 <div id="toast"><span id="toastMsg" role="status"></span><button id="toastBtn" hidden></button></div>
-<noscript><p style="padding:24px">This page needs JavaScript for its toolkits. For help, write to Raxiel.RamirezCordoba@gevernova.com.</p></noscript>
+<noscript><p style="padding:24px">This page needs JavaScript. For help, write to Raxiel.RamirezCordoba@gevernova.com.</p></noscript>
 
 <script type="application/json" id="content">
 {
@@ -779,13 +812,13 @@ dialog::backdrop{background:rgba(0,40,41,.78)}
  "settings": {
   "headline": "AI Guidance Network",
   "tagline": "Have an innovation idea? Let’s transform it into a reality impact.",
-  "intro": "Choose your department, open a toolkit, fill in the blanks and copy the finished prompt into AMP.",
+  "intro": "",
   "film": "https://www.gevernova.com/sites/default/files/2025-04/ge-vernova_film_olv_optimism-never-stops_16x9_30s.mp4",
   "sections": {
    "toolkits": true,
    "training": true,
    "connect": true,
-   "useCases": false
+   "useCases": true
   }
  },
  "departments": [
@@ -842,945 +875,9 @@ dialog::backdrop{background:rgba(0,40,41,.78)}
    "short": "Leaders"
   }
  ],
- "toolkits": [
-  {
-   "id": "prompt-builder",
-   "title": "Prompt builder",
-   "departments": [],
-   "summary": "Turn a rough request into a clear prompt with a role, a task, background and a format.",
-   "gives": "A complete prompt",
-   "fields": [
-    {
-     "label": "Your role",
-     "example": "quality technician on the capacitor line",
-     "long": false
-    },
-    {
-     "label": "What you need",
-     "example": "a summary of this week's scrap data",
-     "long": false
-    },
-    {
-     "label": "Background",
-     "example": "The scrap data is in the file I attached. Three shifts, two product families. The audience is the area supervisor.",
-     "long": true
-    },
-    {
-     "label": "Format you want",
-     "example": "a table with three columns and a two-line summary",
-     "long": false
-    },
-    {
-     "label": "What to avoid",
-     "example": "jargon and guesses",
-     "long": false
-    }
-   ],
-   "prompt": "My role: {{Your role}}\n\nTask: {{What you need}}\n\nBackground:\n{{Background}}\n\nGive me the answer as {{Format you want}}. Avoid {{What to avoid}}.\n\nBefore you answer, ask me up to three questions if something important is missing. If you are not sure about a fact, say so instead of guessing.",
-   "checks": [
-    "The answer covers the task you asked for, not a nearby one",
-    "Every number and name matches your source",
-    "You could explain the result to a teammate in your own words"
-   ]
-  },
-  {
-   "id": "first-five-tasks",
-   "title": "First five tasks",
-   "departments": [],
-   "summary": "Find five small, low-risk tasks from your own week to try with AI first.",
-   "gives": "A five-task starter plan",
-   "fields": [
-    {
-     "label": "Your job",
-     "example": "materials planner",
-     "long": false
-    },
-    {
-     "label": "Tasks you repeat every week",
-     "example": "Update the shortage list, write the handover email, check supplier dates",
-     "long": true
-    },
-    {
-     "label": "Time you can spend each day",
-     "example": "15 minutes",
-     "long": false
-    }
-   ],
-   "prompt": "I am new to using AI at work. My job: {{Your job}}\n\nThese are tasks I repeat every week:\n{{Tasks you repeat every week}}\n\nSuggest five small tasks I can try with AI this week, one per day, in {{Time you can spend each day}} or less.\n\nFor each task give me:\n1. What to try\n2. A prompt I can copy\n3. How I can check the result is right\n\nStart with the easiest. Leave out anything that involves personal data, safety decisions or approvals.",
-   "checks": [
-    "Each task uses information you are allowed to share with AI",
-    "You know how to check each result before you rely on it",
-    "You saved the prompts that worked"
-   ]
-  },
-  {
-   "id": "model-comparison",
-   "title": "Model comparison test",
-   "departments": [],
-   "summary": "Run one fair test in each model you can choose from, then pick the one that does your task best.",
-   "gives": "A test prompt and a scoring method",
-   "fields": [
-    {
-     "label": "Your task",
-     "example": "classify customer complaints by product and defect type",
-     "long": false
-    },
-    {
-     "label": "A real example to test",
-     "example": "Paste one typical input with names and confidential details removed.",
-     "long": true
-    },
-    {
-     "label": "What a good answer looks like",
-     "example": "One row per complaint, correct product, no invented defect codes",
-     "long": true
-    }
-   ],
-   "prompt": "Task: {{Your task}}\n\nInput:\n{{A real example to test}}\n\nA good answer looks like this:\n{{What a good answer looks like}}\n\nComplete the task using only the input above. If the input does not contain something you need, write \"Not in the input\" instead of filling the gap. Finish with one sentence on what you were least sure about.",
-   "checks": [
-    "You ran the same prompt and the same input in every model",
-    "You scored accuracy first, then clarity, then speed",
-    "You repeated the test with at least three different examples",
-    "You wrote down the model name and the date, because models change"
-   ]
-  },
-  {
-   "id": "chat-or-agent",
-   "title": "Chat or agent",
-   "departments": [],
-   "summary": "Decide whether a simple chat is enough or the task needs an agent with tools and steps.",
-   "gives": "A recommendation with reasons",
-   "fields": [
-    {
-     "label": "The task",
-     "example": "answer questions about work instructions",
-     "long": false
-    },
-    {
-     "label": "How often it happens",
-     "example": "about 20 times a day, across two shifts",
-     "long": false
-    },
-    {
-     "label": "Files or systems it needs",
-     "example": "a folder of PDF work instructions",
-     "long": false
-    },
-    {
-     "label": "What happens with the answer",
-     "example": "the operator follows it at the workstation",
-     "long": false
-    }
-   ],
-   "prompt": "Help me decide between a chat and an agent.\n\nTask: {{The task}}\nHow often: {{How often it happens}}\nFiles or systems needed: {{Files or systems it needs}}\nWhat happens with the answer: {{What happens with the answer}}\n\nUse these rules:\n- A chat fits when a person asks, reads the answer and decides what to do.\n- An agent fits when the same steps repeat, it needs the same files or tools every time, or it hands work to someone else.\n\nGive me:\n1. Your recommendation in one sentence\n2. The two strongest reasons\n3. The main risk, and where a person must review the result\n4. The smallest version I could test first",
-   "checks": [
-    "You tried the chat version before planning an agent",
-    "A named person reviews results that affect safety, quality or customers",
-    "The team agrees on what the agent must not do"
-   ]
-  },
-  {
-   "id": "agent-blueprint",
-   "title": "Agent blueprint",
-   "departments": [],
-   "summary": "Write clear instructions for an AI agent: its job, its sources, its limits and when to hand over.",
-   "gives": "Agent instructions, ready to paste",
-   "fields": [
-    {
-     "label": "Agent name",
-     "example": "Document Navigator",
-     "long": false
-    },
-    {
-     "label": "Who will use it",
-     "example": "line leads and engineers",
-     "long": false
-    },
-    {
-     "label": "Its job",
-     "example": "find the right document and answer questions from it",
-     "long": false
-    },
-    {
-     "label": "Sources it may use",
-     "example": "the approved documents uploaded to this agent",
-     "long": false
-    },
-    {
-     "label": "What it must never do",
-     "example": "approve documents or invent requirements",
-     "long": false
-    },
-    {
-     "label": "Who it hands over to",
-     "example": "the document owner",
-     "long": false
-    }
-   ],
-   "prompt": "Write the instructions for an AI agent.\n\nName: {{Agent name}}\nUsers: {{Who will use it}}\nJob: {{Its job}}\nSources it may use: {{Sources it may use}}\nIt must never: {{What it must never do}}\nWhen it cannot help, it hands over to: {{Who it hands over to}}\n\nStructure the instructions like this:\n1. Role, in one sentence\n2. Steps to follow for every request\n3. How to answer: short, with the source named for every fact\n4. Limits, and the exact words to use when declining\n5. When and how to hand over to a person\n\nThen write five test questions: three normal, one outside its job, and one where the sources do not have the answer.",
-   "checks": [
-    "The agent passed all five test questions",
-    "It says so when the sources do not have the answer",
-    "A person owns the agent and reviews it on a schedule",
-    "It only has access to the files it needs"
-   ]
-  },
-  {
-   "id": "ask-your-documents",
-   "title": "Ask your documents",
-   "departments": [],
-   "summary": "Get answers that come only from your files, with the document and section named every time.",
-   "gives": "Cited answers",
-   "fields": [
-    {
-     "label": "Your question",
-     "example": "What are the storage limits for this material?",
-     "long": false
-    },
-    {
-     "label": "Documents you attached",
-     "example": "Storage procedure and supplier data sheet",
-     "long": false
-    },
-    {
-     "label": "Who needs the answer",
-     "example": "the receiving team",
-     "long": false
-    }
-   ],
-   "prompt": "I attached these documents: {{Documents you attached}}\n\nQuestion: {{Your question}}\nThe answer is for: {{Who needs the answer}}\n\nRules:\n- Use only the attached documents.\n- After every fact, name the document and the section or page.\n- If the documents do not answer the question, reply \"Not found in the documents\" and tell me what is missing.\n- If two documents disagree, show both and do not choose.\n\nStart with a direct answer in one or two sentences, then list the supporting details.",
-   "checks": [
-    "You opened the cited section and it says what the answer claims",
-    "The documents are the current approved revisions",
-    "Conflicts between documents went to the document owner"
-   ]
-  },
-  {
-   "id": "data-privacy-check",
-   "title": "Data privacy check",
-   "departments": [],
-   "summary": "Plan what to remove or mask before you share anything with AI. Describe the data here; do not paste it.",
-   "gives": "A list of risks and what to mask",
-   "fields": [
-    {
-     "label": "What you want to do",
-     "example": "summarize supplier quality issues by month",
-     "long": false
-    },
-    {
-     "label": "What kind of data is involved",
-     "example": "supplier names, part numbers, defect photos, employee names",
-     "long": false
-    },
-    {
-     "label": "Who will see the result",
-     "example": "the site quality team",
-     "long": false
-    }
-   ],
-   "prompt": "I want to use AI for this: {{What you want to do}}\n\nThe data includes: {{What kind of data is involved}}\nThe result will be seen by: {{Who will see the result}}\n\nI am describing the data, not sharing it. Do not ask me to paste it.\n\nGive me:\n1. A table with each type of data, why it could be sensitive, and whether to remove, mask or keep it\n2. Extra care needed for personal data, customer data, unreleased financial results and export-controlled technical data\n3. A way to do the task with less data\n4. The questions I should ask the data owner before I start",
-   "checks": [
-    "You know how your company classifies this data",
-    "The tool you plan to use is approved for that classification",
-    "Names, IDs and customer details are removed or masked",
-    "Export-controlled technical data, or data that might be, stays out until the person responsible for export control confirms it is allowed",
-    "If you are unsure, you asked the data owner first"
-   ]
-  },
-  {
-   "id": "use-case-one-pager",
-   "title": "Use case one-pager",
-   "departments": [],
-   "summary": "Shape an idea into a one-page brief your team can decide on.",
-   "gives": "A one-page brief",
-   "fields": [
-    {
-     "label": "The problem",
-     "example": "operators wait for answers about drawings",
-     "long": false
-    },
-    {
-     "label": "Who has this problem",
-     "example": "assembly, second shift",
-     "long": false
-    },
-    {
-     "label": "How it is done today",
-     "example": "they call an engineer or search shared folders",
-     "long": false
-    },
-    {
-     "label": "Data or documents available",
-     "example": "released drawings and work instructions",
-     "long": false
-    },
-    {
-     "label": "What success looks like",
-     "example": "answers in under two minutes, with the drawing named",
-     "long": false
-    }
-   ],
-   "prompt": "Write a one-page brief for an AI use case.\n\nProblem: {{The problem}}\nWho has it: {{Who has this problem}}\nHow it is done today: {{How it is done today}}\nData available: {{Data or documents available}}\nSuccess looks like: {{What success looks like}}\n\nUse these headings:\n1. Problem, in two sentences\n2. Proposed solution\n3. Data needed, and who owns it\n4. Smallest pilot: scope, users and length\n5. How we will measure success, including today's baseline\n6. Risks, and where a person stays in control\n7. Decision needed\n\nDo not invent numbers or owners. Where a number is missing, write \"To be measured\". Where an owner is missing, write \"To be named\".",
-   "checks": [
-    "Someone who has the problem agrees with how it is described",
-    "You have a baseline to compare the pilot against",
-    "The data owner has agreed to the data being used"
-   ]
-  },
-  {
-   "id": "use-case-listing",
-   "title": "Use case listing",
-   "departments": [],
-   "summary": "Write the short listing that gets your finished solution published on this network.",
-   "gives": "A listing to send for publishing",
-   "fields": [
-    {
-     "label": "Solution name",
-     "example": "Drawing Finder",
-     "long": false
-    },
-    {
-     "label": "What it does",
-     "example": "finds the released drawing and answers questions about it",
-     "long": false
-    },
-    {
-     "label": "Department",
-     "example": "Documentation",
-     "long": false
-    },
-    {
-     "label": "How to start using it",
-     "example": "open the link, type a part number, ask a question",
-     "long": false
-    },
-    {
-     "label": "Known limits",
-     "example": "only covers released drawings",
-     "long": false
-    },
-    {
-     "label": "Link",
-     "example": "https://example.com/drawing-finder",
-     "long": false
-    },
-    {
-     "label": "Owner",
-     "example": "Documentation team lead",
-     "long": false
-    }
-   ],
-   "prompt": "Write a listing for our AI use case library.\n\nName: {{Solution name}}\nWhat it does: {{What it does}}\nDepartment: {{Department}}\nHow to start: {{How to start using it}}\nKnown limits: {{Known limits}}\nLink: {{Link}}\nOwner: {{Owner}}\n\nGive me:\n- Title, six words or fewer\n- Department\n- Description, 30 words or fewer, in plain language\n- Stage: Idea, Scoping, Building, Pilot or Live. Ask me if it is not clear.\n- How to start, in three steps or fewer\n- Limits, in one sentence\n- Link\n- Owner\n\nDo not add benefits or numbers I did not give you.",
-   "checks": [
-    "Someone outside your team understood it on the first read",
-    "The link opens for the people who should have access, and only for them",
-    "The limits are stated honestly"
-   ]
-  },
-  {
-   "id": "variance-explainer",
-   "title": "Budget variance explainer",
-   "departments": [
-    "Finance"
-   ],
-   "summary": "Compare plan and actual, rank the biggest gaps and draft the explanation for each one. Use only figures you are cleared to share.",
-   "gives": "A variance table and commentary",
-   "fields": [
-    {
-     "label": "Cost center or account",
-     "example": "Maintenance, cost center 4100",
-     "long": false
-    },
-    {
-     "label": "Period",
-     "example": "November",
-     "long": false
-    },
-    {
-     "label": "Plan and actual by line",
-     "example": "Spare parts: plan USD 40,000, actual USD 52,500\nContract labor: plan USD 25,000, actual USD 21,000",
-     "long": true
-    },
-    {
-     "label": "What you already know",
-     "example": "One unplanned pump repair in week 2, booked to spare parts",
-     "long": true
-    }
-   ],
-   "prompt": "Explain the budget variance for {{Cost center or account}}, period: {{Period}}\n\nPlan and actual by line:\n{{Plan and actual by line}}\n\nWhat I already know:\n{{What you already know}}\n\nGive me:\n1. A table: line, plan, actual, variance in currency, variance in percent, favorable or unfavorable. Include a total row, and show the calculation for the largest variance.\n2. Up to three of the largest variances, ranked by size\n3. A two-sentence explanation for each, using only what I already know. If there is no reason above, write \"Needs explanation\" and the role I could ask.\n\nDo not guess causes.",
-   "checks": [
-    "Totals match the ledger or report you started from",
-    "Favorable and unfavorable follow your team's sign convention",
-    "Unreleased company results stayed out of the prompt"
-   ]
-  },
-  {
-   "id": "rfq-review",
-   "title": "Customer request review",
-   "departments": [
-    "Sales"
-   ],
-   "summary": "Break a customer request into requirements, gaps and questions before you quote.",
-   "gives": "A requirements table and question list",
-   "fields": [
-    {
-     "label": "Product family",
-     "example": "distribution capacitors",
-     "long": false
-    },
-    {
-     "label": "Quote due date",
-     "example": "January 15",
-     "long": false
-    },
-    {
-     "label": "Customer request text",
-     "example": "Paste the request with customer names and prices removed.",
-     "long": true
-    }
-   ],
-   "prompt": "Review this customer request so we can prepare a quote.\n\nProduct family: {{Product family}}\nQuote due: {{Quote due date}}\n\nRequest:\n{{Customer request text}}\n\nGive me:\n1. A requirements table: requirement, exact wording from the request, and type (technical, delivery, commercial or legal)\n2. Information that is missing or unclear\n3. Up to ten questions for the customer, most important first\n4. Terms that need review by engineering, legal, finance or export control before we answer\n\nDo not suggest prices, lead times or commitments.",
-   "checks": [
-    "Each requirement matches the wording in the original request",
-    "Engineering confirmed the technical requirements",
-    "No price, date or term went to the customer without normal approval"
-   ]
-  },
-  {
-   "id": "test-data-review",
-   "title": "Test data review",
-   "departments": [
-    "Power Sensing Engineering"
-   ],
-   "summary": "Check readings against limits, flag anything unusual and list what to verify next.",
-   "gives": "A results table with flags",
-   "fields": [
-    {
-     "label": "Unit or product",
-     "example": "current sensor, prototype B",
-     "long": false
-    },
-    {
-     "label": "Test performed",
-     "example": "ratio accuracy at room temperature",
-     "long": false
-    },
-    {
-     "label": "Limits, with units",
-     "example": "Ratio error between -0.3 % and +0.3 %, from 5 % to 120 % of rated current",
-     "long": true
-    },
-    {
-     "label": "Results, with units",
-     "example": "5 %: +0.21 %\n20 %: +0.18 %\n100 %: +0.34 %\n120 %: +0.27 %",
-     "long": true
-    }
-   ],
-   "prompt": "Review these test results.\n\nUnit: {{Unit or product}}\nTest: {{Test performed}}\n\nLimits:\n{{Limits, with units}}\n\nResults:\n{{Results, with units}}\n\nGive me:\n1. A table: test point, reading, limit, margin to the limit, within limit or outside limit\n2. Unit mismatches, missing readings and values that do not follow the trend\n3. For each reading outside its limit, possible causes to check, marked as hypotheses\n\nDo not change the limits, round a reading into range or fill in missing data.",
-   "checks": [
-    "Limits come from the current test specification",
-    "You checked every flagged reading against the original record",
-    "An engineer made the pass or fail decision; this table is not a test record"
-   ]
-  },
-  {
-   "id": "design-change-impact",
-   "title": "Design change impact review",
-   "departments": [
-    "Capacitors Engineering"
-   ],
-   "summary": "Walk through what a proposed change could affect before it goes to formal review.",
-   "gives": "An impact checklist by area",
-   "fields": [
-    {
-     "label": "Part or assembly",
-     "example": "terminal bracket",
-     "long": false
-    },
-    {
-     "label": "Proposed change",
-     "example": "Move from two fasteners to one captive fastener",
-     "long": true
-    },
-    {
-     "label": "Reason for the change",
-     "example": "reduce assembly time",
-     "long": false
-    },
-    {
-     "label": "Known constraints",
-     "example": "Same mounting footprint, no change to creepage distance",
-     "long": true
-    }
-   ],
-   "prompt": "Help me prepare a design change for review.\n\nPart or assembly: {{Part or assembly}}\nReason: {{Reason for the change}}\n\nProposed change:\n{{Proposed change}}\n\nKnown constraints:\n{{Known constraints}}\n\nGo through each area: form, fit and function; materials; electrical performance; manufacturing process and tooling; testing and qualification; drawings and work instructions; suppliers; safety; units already in service.\n\nFor each area give me the possible impact, what to verify, and which role to ask. If an area looks unaffected, say why. List the open questions at the end.\n\nDo not state that the change is acceptable. This is preparation for the review, not the review.",
-   "checks": [
-    "The design owner reviewed every area, including the ones marked unaffected",
-    "Open questions have an owner",
-    "The change still goes through the normal change process"
-   ]
-  },
-  {
-   "id": "root-cause-starter",
-   "title": "Root cause starter",
-   "departments": [
-    "Quality"
-   ],
-   "summary": "Write a clear problem statement, build a 5 Whys chain and separate facts from assumptions.",
-   "gives": "A 5 Whys draft and evidence list",
-   "fields": [
-    {
-     "label": "Defect",
-     "example": "oil seep at the bushing seal",
-     "long": false
-    },
-    {
-     "label": "Where and when it was found",
-     "example": "final test, Monday, second shift",
-     "long": false
-    },
-    {
-     "label": "How many",
-     "example": "3 of 40 units",
-     "long": false
-    },
-    {
-     "label": "What is known so far",
-     "example": "All three units used the same seal lot. Torque records are complete.",
-     "long": true
-    },
-    {
-     "label": "Containment in place",
-     "example": "remaining units with that seal lot are on hold",
-     "long": false
-    }
-   ],
-   "prompt": "Help me start a root cause analysis.\n\nDefect: {{Defect}}\nFound: {{Where and when it was found}}\nQuantity: {{How many}}\nContainment: {{Containment in place}}\n\nWhat is known so far:\n{{What is known so far}}\n\nGive me:\n1. A problem statement with what, where, when and how many. No causes in it.\n2. An \"is / is not\" table to narrow the problem\n3. A 5 Whys chain. Mark every answer \"Confirmed\" only if it is in the facts above, otherwise \"Needs evidence\".\n4. The evidence to collect next, most useful first\n5. Ideas for corrective action and for preventing it elsewhere, kept separate\n\nDo not name a person as a cause. Look for the process reason.",
-   "checks": [
-    "Every step marked Confirmed has evidence behind it",
-    "The people who do the work reviewed the chain",
-    "Containment is still holding while you investigate"
-   ]
-  },
-  {
-   "id": "project-status",
-   "title": "Project status and actions",
-   "departments": [
-    "Project Management"
-   ],
-   "summary": "Turn raw meeting notes into a short status report and a clean action log.",
-   "gives": "A status report and action log",
-   "fields": [
-    {
-     "label": "Project",
-     "example": "test bay upgrade",
-     "long": false
-    },
-    {
-     "label": "Period",
-     "example": "this week",
-     "long": false
-    },
-    {
-     "label": "Who will read it",
-     "example": "steering team",
-     "long": false
-    },
-    {
-     "label": "Raw notes",
-     "example": "Paste your notes. Leave out confidential customer details.",
-     "long": true
-    }
-   ],
-   "prompt": "Turn these notes into a status report.\n\nProject: {{Project}}\nPeriod: {{Period}}\nReaders: {{Who will read it}}\n\nNotes:\n{{Raw notes}}\n\nGive me:\n1. Overall status in one sentence\n2. Done this period\n3. Next period\n4. Risks and issues, each with its impact and the help needed\n5. Decisions needed, and by when\n6. An action log table: action, owner, due date, status\n\nUse only the notes. If an owner or date is missing, write \"Not stated\" so I can follow up.",
-   "checks": [
-    "Every action has an owner and a date, or you followed up on it",
-    "The status matches what you would say in person",
-    "Nobody is surprised to see their name in the action log"
-   ]
-  },
-  {
-   "id": "job-hazard-draft",
-   "title": "Job hazard analysis draft",
-   "departments": [
-    "EHS"
-   ],
-   "summary": "Draft hazards and controls step by step, ready for an EHS review and a walk-through.",
-   "gives": "A draft for EHS review",
-   "fields": [
-    {
-     "label": "Job",
-     "example": "replace a hydraulic hose on the press",
-     "long": false
-    },
-    {
-     "label": "Steps in order",
-     "example": "Stop the press and block the ram\nIsolate and lock out energy\nRelease stored pressure\nVerify zero energy\nRemove the old hose\nFit the new hose\nClear the area, restore energy and test for leaks",
-     "long": true
-    },
-    {
-     "label": "Equipment and materials",
-     "example": "press, hydraulic oil, hand tools",
-     "long": false
-    },
-    {
-     "label": "Conditions at the location",
-     "example": "tight access, oil on the floor is possible",
-     "long": false
-    }
-   ],
-   "prompt": "Draft a job hazard analysis for review by our EHS team.\n\nJob: {{Job}}\nEquipment and materials: {{Equipment and materials}}\nConditions: {{Conditions at the location}}\n\nSteps:\n{{Steps in order}}\n\nMake a table: step, hazards, possible controls. List the controls in this order: eliminate, substitute, engineering controls, administrative controls, protective equipment.\n\nThen list:\n- Steps that may need energy isolation, a permit or a trained specialist\n- Questions to answer during a walk-through\n- Anything you are not sure about\n\nTitle the document \"Draft for EHS review. Not approved for use.\"",
-   "checks": [
-    "EHS reviewed and approved the final version before work starts",
-    "You walked through the job with the people who do it",
-    "Controls match your site procedures and the safety data sheets",
-    "If anyone sees immediate danger, stop the work and report it"
-   ]
-  },
-  {
-   "id": "a3-problem-solving",
-   "title": "A3 problem solving",
-   "departments": [
-    "Lean"
-   ],
-   "summary": "Put a process problem on one page: current condition, target, causes, countermeasures and plan.",
-   "gives": "A one-page A3 draft",
-   "fields": [
-    {
-     "label": "Process",
-     "example": "capacitor can assembly, cell 2",
-     "long": false
-    },
-    {
-     "label": "Problem",
-     "example": "changeovers take longer than planned",
-     "long": false
-    },
-    {
-     "label": "Current data",
-     "example": "Average 48 minutes over the last 10 changeovers, plan is 30",
-     "long": true
-    },
-    {
-     "label": "Target and date",
-     "example": "30 minutes by the end of March",
-     "long": false
-    },
-    {
-     "label": "Team",
-     "example": "lead operator, maintenance, lean technician",
-     "long": false
-    }
-   ],
-   "prompt": "Draft an A3 for this problem.\n\nProcess: {{Process}}\nProblem: {{Problem}}\nTarget: {{Target and date}}\nTeam: {{Team}}\n\nCurrent data:\n{{Current data}}\n\nUse these sections, short enough to fit one page:\n1. Background: why this matters now\n2. Current condition: the data above, and what we need to observe on the floor\n3. Target condition\n4. Cause analysis: likely causes. Mark each one \"To verify\" unless the data above proves it.\n5. Countermeasures: each one linked to a cause\n6. Plan: action, owner, date. Write \"To assign\" where I did not give one.\n7. Follow-up: what we check, how often, and what we do if it slips\n\nUse only my numbers. If I did not say why this matters now, write \"To confirm\" instead of inventing a reason.",
-   "checks": [
-    "Someone observed the process where the work happens",
-    "Each countermeasure points to a confirmed cause",
-    "The follow-up date is on a calendar"
-   ]
-  },
-  {
-   "id": "sqdc-huddle",
-   "title": "SQDC huddle summary",
-   "departments": [
-    "Lean"
-   ],
-   "summary": "Sort huddle notes into Safety, Quality, Delivery and Cost, with misses first and a clear action list.",
-   "gives": "A one-screen huddle summary",
-   "fields": [
-    {
-     "label": "Area",
-     "example": "final assembly",
-     "long": false
-    },
-    {
-     "label": "Date and shift",
-     "example": "Monday, first shift",
-     "long": false
-    },
-    {
-     "label": "Board notes",
-     "example": "S: no injuries, one near miss at the crane\nQ: 2 defects at test\nD: 18 of 20 units\nC: 1.5 hours overtime",
-     "long": true
-    }
-   ],
-   "prompt": "Summarize this SQDC daily huddle.\n\nArea: {{Area}}\nDate and shift: {{Date and shift}}\n\nBoard notes:\n{{Board notes}}\n\nGive me:\n1. Misses first: every injury, incident and near miss, then anything off target, in one line each\n2. A table with four rows (Safety, Quality, Delivery, Cost): result, on or off target, note. If no target is given, write \"Target not stated\".\n3. Actions: what, owner, due. Write \"Not stated\" where it is missing.\n4. Items to raise at the next level\n\nKeep it under 150 words. Do not include names in safety items.",
-   "checks": [
-    "Every near miss was also reported through your normal safety system",
-    "Numbers match the physical board",
-    "Off-target items have an action and an owner"
-   ]
-  },
-  {
-   "id": "toolbox-talk",
-   "title": "Toolbox talk",
-   "departments": [
-    "Safety"
-   ],
-   "summary": "Prepare a short safety talk that fits your crew, your area and what you have seen recently.",
-   "gives": "A short talk script",
-   "fields": [
-    {
-     "label": "Topic",
-     "example": "pinch points during crane lifts",
-     "long": false
-    },
-    {
-     "label": "Crew and work area",
-     "example": "six assemblers, tank assembly",
-     "long": false
-    },
-    {
-     "label": "What you have seen recently",
-     "example": "Hands near the load during final positioning",
-     "long": true
-    },
-    {
-     "label": "Length in minutes",
-     "example": "5",
-     "long": false
-    }
-   ],
-   "prompt": "Write a toolbox talk.\n\nTopic: {{Topic}}\nCrew and area: {{Crew and work area}}\nLength in minutes: {{Length in minutes}}\n\nWhat we have seen recently:\n{{What you have seen recently}}\n\nStructure:\n1. Open with why this matters in our area\n2. Three things to do, each one clear and specific\n3. Two questions to ask the crew\n4. One sentence to close\n\nUse simple spoken language. Do not name anyone, and do not invent incidents, injuries or statistics. If you mention a rule, distance, weight or limit that I did not give you, mark it [confirm with EHS].",
-   "checks": [
-    "Everything marked [confirm with EHS] is confirmed or removed",
-    "The talk matches your site rules",
-    "The crew had time to speak"
-   ]
-  },
-  {
-   "id": "work-instruction-writer",
-   "title": "Work instruction writer",
-   "departments": [
-    "Documentation"
-   ],
-   "summary": "Turn rough notes into numbered steps with key points, reasons and warnings in the right place.",
-   "gives": "A work instruction draft",
-   "fields": [
-    {
-     "label": "Task",
-     "example": "install the terminal cover",
-     "long": false
-    },
-    {
-     "label": "Tools and materials",
-     "example": "torque driver, cover, four screws",
-     "long": false
-    },
-    {
-     "label": "Rough notes",
-     "example": "Check the gasket first. Fit the cover, start all screws by hand, tighten in a cross pattern.",
-     "long": true
-    },
-    {
-     "label": "Document standard to follow",
-     "example": "Paste your template headings or formatting rules.",
-     "long": true
-    }
-   ],
-   "prompt": "Turn these notes into a work instruction.\n\nTask: {{Task}}\nTools and materials: {{Tools and materials}}\n\nNotes:\n{{Rough notes}}\n\nFollow this standard:\n{{Document standard to follow}}\n\nRules:\n- One action per step, starting with a verb\n- Add a key point only where it affects safety, quality or ease of work, and give the reason. If the reason is not in my notes, write [to confirm].\n- If a step looks hazardous but my notes have no warning, write [to confirm] and name the hazard. Do not write the warning yourself.\n- Put a warning before the step it applies to, never after\n- If a value, tool, tolerance or part number is missing, write [to confirm]. Do not supply one.\n\nFinish with a list of every [to confirm] item and who could answer it.",
-   "checks": [
-    "No [to confirm] items are left",
-    "Someone who does the job followed it step by step",
-    "It went through your normal document approval"
-   ]
-  },
-  {
-   "id": "training-quiz",
-   "title": "Training quiz builder",
-   "departments": [
-    "Trainings"
-   ],
-   "summary": "Build a short quiz from your own material, with an answer key that points to the source.",
-   "gives": "A quiz and answer key",
-   "fields": [
-    {
-     "label": "Topic",
-     "example": "5S basics",
-     "long": false
-    },
-    {
-     "label": "Who will take it",
-     "example": "new assemblers in their first week",
-     "long": false
-    },
-    {
-     "label": "Number of questions",
-     "example": "8",
-     "long": false
-    },
-    {
-     "label": "Source material",
-     "example": "Paste the text of the training or procedure.",
-     "long": true
-    }
-   ],
-   "prompt": "Write a training quiz.\n\nTopic: {{Topic}}\nAudience: {{Who will take it}}\nNumber of questions: {{Number of questions}}\n\nSource material:\n{{Source material}}\n\nRules:\n- Use only the source material.\n- Multiple choice, four options, one correct answer\n- Make at least two questions short work situations that test a point from the source.\n- Wrong answers should be believable, not jokes.\n\nAfter the quiz, add an answer key: correct option, a one-sentence reason, and where it appears in the source.",
-   "checks": [
-    "Each answer matches the current version of the material",
-    "Someone from the audience tried it and understood every question",
-    "Required training is still recorded in your normal system"
-   ]
-  },
-  {
-   "id": "onboarding-plan",
-   "title": "30-60-90 day onboarding plan",
-   "departments": [
-    "Human Resource"
-   ],
-   "summary": "Plan a new hire's first three months with goals, training and check-ins.",
-   "gives": "A 30-60-90 day plan",
-   "fields": [
-    {
-     "label": "Role",
-     "example": "test technician",
-     "long": false
-    },
-    {
-     "label": "Team",
-     "example": "capacitor test, first shift",
-     "long": false
-    },
-    {
-     "label": "Required training and tools",
-     "example": "Electrical safety, test bench software, document system",
-     "long": true
-    },
-    {
-     "label": "What good looks like at day 90",
-     "example": "runs routine tests independently after sign-off",
-     "long": false
-    }
-   ],
-   "prompt": "Create a 30-60-90 day onboarding plan.\n\nRole: {{Role}}\nTeam: {{Team}}\nGoal at day 90: {{What good looks like at day 90}}\n\nRequired training and tools:\n{{Required training and tools}}\n\nFor each period give me:\n1. Two or three goals that can be checked\n2. Training and practice. Required safety training comes before any hands-on work.\n3. People to meet, by role\n4. Questions for the check-in between the manager and the new hire\n\nAdd a first-day checklist. Do not include personal details about the new hire. Where you are assuming something, mark it [confirm].",
-   "checks": [
-    "No personal details about the new hire are in the prompt or the plan",
-    "Required training is confirmed with EHS and the training team",
-    "The hiring manager reviewed the plan"
-   ]
-  },
-  {
-   "id": "decision-brief",
-   "title": "Decision brief",
-   "departments": [
-    "Management Leaders"
-   ],
-   "summary": "Put a decision on one page with the options, trade-offs and unknowns side by side.",
-   "gives": "A one-page decision brief",
-   "fields": [
-    {
-     "label": "Decision needed",
-     "example": "which line gets the first digital board",
-     "long": false
-    },
-    {
-     "label": "Decide by",
-     "example": "January 29",
-     "long": false
-    },
-    {
-     "label": "Options",
-     "example": "Line A: highest volume\nLine B: most open quality actions",
-     "long": true
-    },
-    {
-     "label": "Facts you have",
-     "example": "Line A runs three shifts. Line B has a trained team lead.",
-     "long": true
-    }
-   ],
-   "prompt": "Write a one-page decision brief.\n\nDecision: {{Decision needed}}\nDecide by: {{Decide by}}\n\nOptions:\n{{Options}}\n\nFacts:\n{{Facts you have}}\n\nGive me:\n1. The decision to be made, in one sentence, and who makes it. If I did not say who, write \"Decision maker: not stated\".\n2. Background, in four lines or fewer\n3. A table of the options: benefits, risks, cost if I gave it, and what we do not know\n4. What would have to be true for each option to be the right one\n5. The two questions most worth answering before deciding\n\nKeep facts and assumptions separate. Recommend an option only if the facts support it, and say how confident you are.",
-   "checks": [
-    "Facts are correct and assumptions are labeled",
-    "The people affected by each option were asked",
-    "The decision maker is named"
-   ]
-  }
- ],
+ "toolkits": [],
  "useCases": [],
- "guides": [
-  {
-   "id": "g1",
-   "title": "Getting Started with AMP",
-   "subtitle": "Your first steps in the GE Vernova AI tool",
-   "description": "Learn the interface, start your first chat and discover what AMP can do for your daily work.",
-   "isNew": true,
-   "toolkit": "first-five-tasks",
-   "link": ""
-  },
-  {
-   "id": "g2",
-   "title": "Which LLM to Select",
-   "subtitle": "Pick the right model for your AI use case",
-   "description": "A practical guide to selecting the best Large Language Model when building AI solutions.",
-   "isNew": true,
-   "toolkit": "model-comparison",
-   "link": ""
-  },
-  {
-   "id": "g3",
-   "title": "How to Create an Agent",
-   "subtitle": "Step-by-step guide to building your first AI Agent",
-   "description": "Everything you need to design, configure and deploy an AI Agent on AMP.",
-   "isNew": false,
-   "toolkit": "agent-blueprint",
-   "link": ""
-  },
-  {
-   "id": "g4",
-   "title": "Prompt Engineering Basics",
-   "subtitle": "Write prompts that get better answers",
-   "description": "Techniques for clear instructions, context, examples and output formatting.",
-   "isNew": false,
-   "toolkit": "prompt-builder",
-   "link": ""
-  },
-  {
-   "id": "g5",
-   "title": "Connecting Your Data & Files",
-   "subtitle": "Ground AI answers in your own documents",
-   "description": "Upload files, build knowledge bases and get cited, trustworthy responses.",
-   "isNew": false,
-   "toolkit": "ask-your-documents",
-   "link": ""
-  },
-  {
-   "id": "g6",
-   "title": "Responsible AI & Data Privacy",
-   "subtitle": "Use AI safely and compliantly",
-   "description": "Understand what data is safe to share and how to follow company AI guidelines.",
-   "isNew": false,
-   "toolkit": "data-privacy-check",
-   "link": ""
-  },
-  {
-   "id": "g7",
-   "title": "Chat vs. Agent",
-   "subtitle": "Know exactly which one fits your need",
-   "description": "Understand the differences between a simple Chat and an Agent with tools and workflows.",
-   "isNew": false,
-   "toolkit": "chat-or-agent",
-   "link": ""
-  },
-  {
-   "id": "g8",
-   "title": "Build Your First Use Case",
-   "subtitle": "From idea to working solution",
-   "description": "A guided path to scope, build, test and document a department use case.",
-   "isNew": false,
-   "toolkit": "use-case-one-pager",
-   "link": ""
-  },
-  {
-   "id": "g9",
-   "title": "Share & Publish Your Use Case",
-   "subtitle": "Bring your solution to the AI Guidance Network",
-   "description": "Learn how to submit, document and showcase your use case for other teams.",
-   "isNew": false,
-   "toolkit": "use-case-listing",
-   "link": ""
-  }
- ]
+ "guides": []
 }
 </script>
 <script>
@@ -1789,10 +886,7 @@ dialog::backdrop{background:rgba(0,40,41,.78)}
 const TEAMS_LINK = "https://teams.microsoft.com/l/chat/0/0?users=260013586@ge.com";
 const EMAIL = "Raxiel.RamirezCordoba@gevernova.com";
 const REPO_UPLOAD = "https://github.com/gevernova-raxiel/Artificial-Intelligence-Guidance-Network/upload/main";
-const STAGES = [
-  {n:"Idea",d:"Shared by a teammate"},{n:"Scoping",d:"Defining goal and data"},{n:"Building",d:"Prototype in AMP"},
-  {n:"Pilot",d:"Testing with real users"},{n:"Live",d:"Available to the team"}];
-const LEVELS = [{n:"Newcomer",at:0},{n:"Explorer",at:1/9},{n:"Builder",at:4/9},{n:"Architect",at:7/9},{n:"AMP Champion",at:1}];
+const STAGES = ["Idea","Scoping","Building","Pilot","Live"].map(n=>({n}));
 const SECTIONS = [
   {id:"toolkits",name:"Toolkits"},{id:"useCases",name:"Use cases"},{id:"training",name:"Training"},{id:"connect",name:"Share your idea"}];
 
@@ -1916,6 +1010,10 @@ const NOT_KEPT=" This browser is not saving drafts, so publish before you close 
 const kits = () => store.now.toolkits;
 const kitById = id => kits().find(t=>t.id===id);
 const general = t => !t.departments.length;
+/* A section is on the page when its switch is on and it has something in it. "Share your idea" needs no items. */
+const SECTION_ITEMS = {toolkits:"toolkits",training:"guides",useCases:"useCases"};
+const sectionCount = id => SECTION_ITEMS[id] ? store.now[SECTION_ITEMS[id]].length : 0;
+const sectionOn = id => id==="top"||(!!store.now.settings.sections[id]&&(!SECTION_ITEMS[id]||sectionCount(id)>0));
 /* Flow: slow particle silk on evergreen, for section backgrounds.
    Flow.mount(canvas, { variant: "sweep"|"burst"|"cross"|"loop", density: 1, animate: true })
    returns { start, stop, redraw, destroy }. One hidden WebGL canvas serves all; without it each gets
@@ -2143,7 +1241,6 @@ return { mount };
 const state = {dept:"All",kit:"",stage:"",values:Object.create(null),ticks:Object.create(null)};
 const inDept = (t,d) => t.departments.includes(d);
 const small = matchMedia("(max-width:760px)");
-const sectionOn = id => id==="top"||!!store.now.settings.sections[id];
 
 /* ==== 4. Opening screen and film ==== */
 function paintOpening(){
@@ -2154,7 +1251,10 @@ function paintOpening(){
   $("intro").textContent=s.intro; $("intro").hidden=!s.intro;
   document.querySelectorAll("[data-section]").forEach(a=>a.hidden=!sectionOn(a.dataset.section));
   document.querySelectorAll("[data-part]").forEach(x=>x.hidden=!sectionOn(x.dataset.part));
-  $("skip").hidden=Manage.isOpen||!sectionOn("toolkits");
+  const first=["toolkits","useCases","training","connect"].find(sectionOn), hasItems=!!(sectionOn("toolkits")||sectionOn("training")||sectionOn("useCases"));
+  $("skip").hidden=Manage.isOpen||!first; if(first) $("skip").setAttribute("href","#"+document.querySelector(`[data-part="${first}"]`).id);
+  $("heroIdea").classList.toggle("primary",!sectionOn("toolkits")); $("heroIdea").classList.toggle("line",sectionOn("toolkits"));
+  $("cmdOpen").hidden=!hasItems;
   if(!Manage.isOpen&&!/^manage(\/|$)/.test(hashNow())) film.load(s.film);
 }
 const film = {
@@ -2230,7 +1330,7 @@ function paintKit(){
     ${t.fields.map(f=>`<label class="field"><span>${esc(f.label)}</span>${f.long||f.example.length>34
       ?`<textarea data-field="${esc(f.label)}"${f.long?"":' class="short"'} placeholder="${esc(f.example)}">${esc(v[f.label])}</textarea>`
       :`<input data-field="${esc(f.label)}" value="${esc(v[f.label])}" placeholder="${esc(f.example)}">`}</label>`).join("")}`;
-  $("sheet").innerHTML=`<div class="top-line"><h4>Your prompt for AMP</h4><span class="left" id="left"></span></div>
+  $("sheet").innerHTML=`<div class="top-line"><h4>Your prompt</h4><span class="left" id="left"></span></div>
     <div class="out"><div class="prompt" id="promptOut" tabindex="0" role="region" aria-label="Your prompt">${promptHtml(t)}</div>
     <div class="acts"><button class="btn primary" type="button" data-do="copy">${icon("copy")}Copy prompt</button><button class="link" type="button" data-do="save">Download</button><button class="link" type="button" data-do="share">Copy link</button><button class="link" type="button" data-do="clear">Clear</button></div></div>
     ${t.checks.length?`<div class="checks"><h4>Check before you use the result</h4><ul>${t.checks.map((c,i)=>`<li><label class="tick"><input class="box" type="checkbox" data-tick="${i}"${ticks.has(c)?" checked":""}><span>${esc(c)}</span></label></li>`).join("")}</ul></div>`:""}`;
@@ -2293,7 +1393,7 @@ const deptOptions = (first,sel) => (first?`<option value="${esc(first[0])}">${es
 function paintUseCases(){
   if(!sectionOn("useCases")) return;
   const all=store.now.useCases, scope=all.filter(u=>state.dept==="All"||u.department===state.dept), list=scope.filter(u=>!state.stage||u.status===state.stage);
-  $("stages").innerHTML=STAGES.map(s=>`<button class="stage" data-stage="${s.n}" aria-pressed="${state.stage===s.n}"><b>${s.n}<span>${scope.filter(u=>u.status===s.n).length}</span></b><small>${s.d}</small></button>`).join("");
+  $("stages").innerHTML=STAGES.map(s=>`<button class="stage" data-stage="${s.n}" aria-pressed="${state.stage===s.n}"><b>${s.n}<span>${scope.filter(u=>u.status===s.n).length}</span></b></button>`).join("");
   $("ucList").innerHTML=(all.length?`<p class="uc-note">${plural(list.length,"use case")}${state.stage?` in ${esc(state.stage)}`:""}${state.dept==="All"?"":` for ${esc(state.dept)}`}${state.stage||state.dept!=="All"?` <button class="link" id="ucReset">Show all</button>`:""}</p>`:`<p class="uc-note">No use cases are published yet.</p>`)
     +list.map(u=>`<article class="uc"><div><h3>${esc(u.title)}</h3><p>${esc(u.description)}</p></div><span>${esc(u.department)}</span><span>${esc(u.status)}</span>${u.link?`<a class="link" href="${esc(u.link)}" target="_blank" rel="noopener" aria-label="Open ${esc(u.title)}">Open ${icon("out")}</a>`:"<span></span>"}</article>`).join("");
 }
@@ -2311,12 +1411,9 @@ const done = {
   save(){ memory.set("agn-guides-done",JSON.stringify([...this.set])); }
 };
 function paintTraining(){
-  const gs=store.now.guides, n=gs.filter(g=>done.set.has(g.id)).length, share=gs.length?n/gs.length:0;
-  const lv=LEVELS.filter(l=>share>=l.at-1e-9).pop(), next=LEVELS.find(l=>l.at>share+1e-9), need=next?Math.max(1,Math.ceil(next.at*gs.length-1e-9)-n):0;
-  $("track").hidden=!gs.length;
-  $("track").innerHTML=`<p class="track-now"><b class="head">${lv.n}</b><span>${n} of ${plural(gs.length,"guide")} done. ${next?`${need} more to reach ${next.n}.`:"Thank you for leading by example."} Progress is saved in this browser only.</span></p>
-    <div class="track-line" aria-hidden="true"><i style="transform:scaleX(${share})"></i></div>
-    <div class="track-marks" aria-hidden="true">${LEVELS.map(l=>`<span class="${share>=l.at-1e-9?"on":""}" style="left:${l.at*100}%">${l.n}</span>`).join("")}</div>`;
+  const gs=store.now.guides, n=gs.filter(g=>done.set.has(g.id)).length;
+  $("track").innerHTML=gs.length?`<p class="track-now"><b>${n} of ${plural(gs.length,"guide")} done.</b> Progress is saved in this browser only.</p>
+    <div class="track-line" aria-hidden="true"><i style="transform:scaleX(${n/gs.length})"></i></div>`:"";
   $("guides").innerHTML=gs.map((g,i)=>{ const t=sectionOn("toolkits")&&kitById(g.toolkit), on=done.set.has(g.id);
     return `<li class="guide${on?" done":""}"><span class="no head" aria-hidden="true">${i+1}</span><div>
       <h3>${esc(g.title)}${g.isNew?" <em>New</em>":""}</h3><p class="sub">${esc(g.subtitle)}</p><p class="desc">${esc(g.description)}</p>
@@ -2327,7 +1424,6 @@ $("guides").addEventListener("change",e=>{
   const id=e.target.dataset.guide; if(!id) return;
   e.target.checked?done.set.add(id):done.set.delete(id); done.save(); paintTraining();
   const box=$("guides").querySelector(`[data-guide="${CSS.escape(id)}"]`); if(box) box.focus({preventScroll:true});
-  if(done.set.has(id)&&store.now.guides.every(g=>done.set.has(g.id))) toast("You are an AMP Champion.");
 });
 
 /* ==== 9. Share an idea ==== */
@@ -2368,7 +1464,7 @@ function paintCmd(){
   $("cmdList").innerHTML=cmds.map((c,i)=>`<li role="option" id="cmd-${i}" data-i="${i}" aria-selected="${i===sel}"><span>${esc(c.t)}</span><span>${esc(c.g)}</span></li>`).join("")||`<li class="no">Nothing found. Try another word.</li>`;
   const on=$("cmd-"+sel); if(on){ on.scrollIntoView({block:"nearest"}); $("cmdInput").setAttribute("aria-activedescendant","cmd-"+sel); } else $("cmdInput").removeAttribute("aria-activedescendant");
 }
-function openCmd(){ if(document.querySelector("dialog[open]")) return; $("cmdInput").value=""; sel=0; $("cmd").showModal(); paintCmd(); $("cmdInput").focus(); }
+function openCmd(){ if(document.querySelector("dialog[open]")||$("cmdOpen").hidden) return; $("cmdInput").value=""; sel=0; $("cmd").showModal(); paintCmd(); $("cmdInput").focus(); }
 function runCmd(i){ const c=cmds[i]; if(!c) return; $("cmd").close(); c.run(); }
 $("cmdOpen").onclick=openCmd; $("cmdClose").onclick=()=>$("cmd").close();
 $("cmdInput").addEventListener("input",()=>{ sel=0; paintCmd(); });
@@ -2391,8 +1487,8 @@ $("menuBtn").onclick=()=>setMenu(!$("topbar").classList.contains("open"));
 $("nav").addEventListener("click",()=>setMenu(false));
 function setPage(manage){
   $("site").hidden=manage; document.body.classList.toggle("managing",manage); if(!manage&&Manage.isOpen) Manage.close(); setMenu(false);
-  $("skip").hidden=manage||!sectionOn("toolkits");
-  if(!manage){ film.load(store.now.settings.film); paintFlows(); }
+  $("skip").hidden=manage||!["toolkits","useCases","training","connect"].some(sectionOn);
+  if(!manage){ film.load(store.now.settings.film); paintFlows(); onScroll(); }
 }
 function leaveManage(){ if(Manage.isOpen){ setPage(false); history.replaceState(null,"",location.pathname+location.search); } }
 const TITLE = document.title;
@@ -2400,12 +1496,13 @@ const OLD = {mission:"toolkits",explore:"toolkits"};
 const hashNow = () => { try{ return decodeURIComponent(location.hash.slice(1)); }catch(e){ return ""; } };
 function route(){
   const h=hashNow(); document.querySelectorAll("dialog[open]").forEach(d=>d.close());
-  if(h==="manage"||h.startsWith("manage/")){ setPage(true); Manage.open(h.slice(7)); window.scrollTo(0,0); document.title=`${($("mHead")||{textContent:""}).textContent.trim()||"Overview"} | Manage content`; return; }
+  if(h==="manage"||h.startsWith("manage/")){ setPage(true); Manage.open(h.slice(7)); window.scrollTo(0,0); return; }
   setPage(false); document.title=TITLE;
   if(h.startsWith("toolkit/")){ if(!sectionOn("toolkits")) return; if(!openKit(h.slice(8),{reveal:true})){ toast("That toolkit is no longer available. Here are the others."); show($("toolkits")); } return; }
   const el=h&&$(OLD[h]||h); if(el&&$("site").contains(el)&&!el.hidden){ show(el); el.tabIndex=-1; el.focus({preventScroll:true}); }
 }
 window.addEventListener("hashchange",route);
+new MutationObserver(()=>{ const t=Manage.isOpen&&$("mHead")?$("mHead").textContent.trim()+" | Manage content":""; if(t&&document.title!==t) document.title=t; }).observe($("manage"),{childList:true,subtree:true});
 document.addEventListener("click",e=>{
   if(e.target.closest('a[href^="mailto:"]')) mailAt=Date.now();
   const a=e.target.closest('a[href^="#"]'); if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&a.getAttribute("href")===location.hash&&location.hash.length>1){ e.preventDefault(); route(); }
@@ -2513,16 +1610,19 @@ const Manage = (()=>{
 
   /* ---- 2. What each kind of item looks like ---- */
   const TYPES={
-    toolkits:{key:"toolkits",one:"toolkit",cols:["Toolkit","Shown to","Inside"],
+    toolkits:{key:"toolkits",one:"toolkit",add:"Add a toolkit",first:"Add your first toolkit",is:"A prompt with blanks. People fill in the blanks and copy the finished prompt.",
+      fill:[["Title and summary","What the toolkit helps someone do."],["Who sees it","Everyone, or only the departments you choose."],["Blanks","The boxes people fill in, each with an example."],["Prompt","The text that uses the blanks."],["Checks","What to confirm before using the answer."]],cols:["Toolkit","Shown to","Inside"],
       blank:()=>({title:"",departments:[],summary:"",gives:"",fields:[{label:"",example:"",long:false}],prompt:"",checks:[]}),
       sub:t=>t.gives||t.summary, a:t=>general(t)?"Everyone":t.departments.join(", "), b:t=>`${plural(t.fields.length,"blank")}, ${plural(t.checks.length,"check")}`},
-    guides:{key:"guides",one:"guide",cols:["Guide","Linked toolkit","Guide link"],
+    guides:{key:"guides",one:"guide",add:"Add a training guide",first:"Add your first training guide",is:"A topic people can learn, with a link to the full guide.",
+      fill:[["Title and description","What people will learn."],["Link","The address of the full guide, when it is ready."],["Toolkit","One of your toolkits to practice with, if you want."]],cols:["Guide","Linked toolkit","Guide link"],
       blank:()=>({title:"",subtitle:"",description:"",isNew:false,toolkit:"",link:""}),
       sub:g=>g.subtitle, a:g=>kitById(g.toolkit)?kitById(g.toolkit).title:g.toolkit?"Missing toolkit":"None", b:g=>g.link?"Has a link":"No link yet"},
-    departments:{key:"departments",one:"department",cols:["Department","Short name","Toolkits"],
+    departments:{key:"departments",one:"department",add:"Add a department",cols:["Department","Short name","Toolkits"],
       blank:()=>({name:"",short:""}),
       sub:()=>"", a:d=>d.short, b:d=>{ const n=kits().filter(t=>t.departments.includes(d.name)).length; return n?plural(n,"toolkit"):"None yet"; }},
-    "use-cases":{key:"useCases",one:"use case",cols:["Use case","Department","Stage"],
+    "use-cases":{key:"useCases",one:"use case",add:"Add a use case",first:"Add your first use case",is:"An AI solution built by one of your teams, and how far it is.",
+      fill:[["Title and description","What it does, in plain language."],["Department","The team that uses it."],["Stage",STAGES.map(x=>x.n).join(", ")+"."],["Link","Where people can open it, when there is something to open."]],cols:["Use case","Department","Stage"],
       blank:()=>({title:"",department:"",description:"",status:"Idea",link:""}),
       sub:u=>u.description, a:u=>u.department||"None", b:u=>u.status}
   };
@@ -2530,7 +1630,10 @@ const Manage = (()=>{
   const nameOf=x=>x.title||x.name;
   const items=screen=>store.now[TYPES[screen].key];
   const find=(screen,key)=>items(screen).find(x=>keyOf(screen,x)===key);
-  const sectionOn=id=>store.now.settings.sections[id];
+  /* The section each list fills, and what visitors see of it. sectionOn() and sectionCount() are in core.js. */
+  const SECTION_OF={toolkits:"toolkits",guides:"training","use-cases":"useCases"};
+  const switchedOn=id=>store.now.settings.sections[id];
+  const stateOf=id=>!switchedOn(id)?"Hidden":sectionOn(id)?"Shown":"Empty";
 
   /* The address bar is read directly, because there "/" and "+new" inside a name are still coded and cannot be misread.
      A path that is not in the address bar is taken as plain text. */
@@ -2579,17 +1682,14 @@ const Manage = (()=>{
     l=c.toolkits.filter(t=>!t.prompt.trim()||!t.summary); add(l,"Toolkits without a summary or a prompt","People cannot use a toolkit until both are written.",link("toolkits",l));
     l=c.guides.filter(g=>g.toolkit&&!kitById(g.toolkit)); add(l,"Guides linked to a deleted toolkit","Choose another toolkit to practice with, or none.",link("guides",l));
     l=c.guides.filter(g=>!g.link); add(l,"Guides without a link","People cannot open the full guide yet. Add the address when it is ready.",link("guides",l));
-    l=c.departments.filter(d=>!c.toolkits.some(t=>t.departments.includes(d.name))); add(l,"Departments without their own toolkit","Select a department to start a toolkit for it.",l.map(d=>({name:d.name,href:hrefOf("toolkits",NEW,d.name)})));
     l=c.toolkits.filter(t=>!t.checks.length); add(l,"Toolkits without checks","Checks tell people what to confirm before they use the answer.",link("toolkits",l));
-    l=c.useCases.filter(u=>!c.departments.some(d=>d.name===u.department)); add(l,"Use cases without a department","Choose a department from your list.",link("use-cases",l));
+    l=c.useCases.filter(u=>c.departments.length&&!c.departments.some(d=>d.name===u.department)); add(l,"Use cases without a department","Choose a department from your list.",link("use-cases",l));
     [["toolkits","Toolkits with the same title"],["guides","Guides with the same title"],["use-cases","Use cases with the same title"]].forEach(([s,t])=>{ l=twice(s); add(l,t,"Rename one, so people can tell them apart.",link(s,l)); });
     const page=(title,why,name,screen="page")=>add([1],title,why,[{name,href:hrefOf(screen)}]);
     if(!c.settings.film) page("No film address","The page opens without a film.","Add a film address");
     else if(!/\.(mp4|webm|ogv|mov|m4v)([?#]|$)/i.test(c.settings.film)) page("The film address may not play","It does not end in .mp4 or .webm, so it may be a web page and not a film.","Check the film address");
-    if(sectionOn("toolkits")&&!c.toolkits.length) page("The toolkits section is empty","The section is shown, but there are no toolkits.","Go to toolkits","toolkits");
-    if(sectionOn("training")&&!c.guides.length) page("The training section is empty","The section is shown, but there are no guides.","Go to training guides","guides");
-    if(sectionOn("useCases")&&!c.useCases.length) page("The use cases section is empty","The section is shown, but there are no use cases.","Go to use cases","use-cases");
-    if(!SECTIONS.some(s=>sectionOn(s.id))) page("Every section is hidden","Visitors only see the opening screen.","Choose what to show");
+    if(!SECTIONS.some(x=>sectionOn(x.id))) page("The page has no sections","Every section is hidden or empty, so visitors only see the opening screen.","Choose what the page shows");
+    l=c.departments.filter(d=>c.toolkits.length&&!c.toolkits.some(general)&&!c.toolkits.some(t=>t.departments.includes(d.name))); add(l,"Departments without their own toolkit","Select a department to start a toolkit for it.",l.map(d=>({name:d.name,href:hrefOf("toolkits",NEW,d.name)})));
     return out;
   }
 
@@ -2622,18 +1722,22 @@ const Manage = (()=>{
   /* ---- 5. Overview ---- */
   function viewOverview(){
     const c=store.now, diff=changes(), todo=attention(), date=day(c.updated), MAX=12;
-    const all=c.toolkits.filter(general).length;
-    const rows=[["toolkits","Toolkits",c.toolkits.length,c.toolkits.length?`${all} for everyone, ${c.toolkits.length-all} for departments`:"",sectionOn("toolkits")],["guides","Training guides",c.guides.length,"",sectionOn("training")],["use-cases","Use cases",c.useCases.length,"",sectionOn("useCases")],["departments","Departments",c.departments.length,"",null]];
+    const all=c.toolkits.filter(general).length, bare=!Object.keys(SECTION_OF).some(k=>items(k).length), fresh=bare&&!store.draft&&!store.error&&!loading();
+    const starts=Object.keys(SECTION_OF).filter(k=>!items(k).length&&(bare||switchedOn(SECTION_OF[k])));
+    const shows=listText([c.settings.film?"the opening film":"the opening screen",...(sectionOn("connect")?["Share your idea"]:[])]);
+    const rows=[...Object.keys(SECTION_OF).map(k=>[k,SCREENS[k],items(k).length,k==="toolkits"&&c.toolkits.length?`${all} for everyone, ${c.toolkits.length-all} for departments`:"",stateOf(SECTION_OF[k])]),["departments","Departments",c.departments.length,"",sectionOn("connect")?"In the idea form":"With toolkits"],["page","Share your idea","","",stateOf("connect")]];
+    const start=starts.length?`<section class="m-block"><h2 class="head">${bare?"Start here":"Still empty"}</h2>${fresh?"":`<p class="m-quiet">Each section appears on the page when you add its first item.</p>`}<ul class="m-starts">${starts.map((k,i)=>`<li><h3 class="head">${SCREENS[k]}</h3><p>${TYPES[k].is}${switchedOn(SECTION_OF[k])?"":" This section is switched off in Page."}</p><a class="btn ${bare&&!i?"primary":"line"} small" href="${hrefOf(k,NEW)}">${icon("plus")}${TYPES[k].add}</a></li>`).join("")}</ul></section>`:"";
+    const needs=todo.length||!bare?`<section class="m-block"><h2 class="head">Needs attention</h2>${todo.length?`<ul class="m-todo">${todo.map(t=>`<li><span class="head m-n">${t.n}</span><div><h3>${t.title}</h3><p>${t.why}</p><ul>${t.links.slice(0,MAX).map(x=>`<li><a class="link" href="${esc(x.href)}">${esc(x.name)}</a></li>`).join("")}${t.links.length>MAX?`<li>and ${t.links.length-MAX} more</li>`:""}</ul></div></li>`).join("")}</ul>`:`<p class="m-empty">Nothing needs attention right now.</p>`}</section>`:"";
     return {
-      title:diff.length?`${plural(diff.length,"change")} in your draft`:store.draft?"You have a draft":store.error?"Published content not loaded":loading()?"Loading the content":"The page is live",
-      text:store.error?`${store.draft?"Your draft is kept in this browser only.":"There is no draft in this browser."} The page is showing its built-in content.`:store.draft?`Visitors still see the published page. Your draft is kept in this browser only.${date?` It starts from the content of ${esc(date)}.`:""}`:loading()?"The published content is on its way. This screen updates by itself.":`Visitors see the published content${date?` of ${esc(date)}`:""}. There is no draft in this browser.`,
-      actions:`<a class="btn line small" href="${hrefOf("toolkits",NEW)}">${icon("plus")}Add a toolkit</a>`,
+      title:diff.length?`${plural(diff.length,"change")} in your draft`:store.draft?"You have a draft":store.error?"Published content not loaded":loading()?"Loading the content":bare?"Ready for your content":"The page is live",
+      text:store.error?`${store.draft?"Your draft is kept in this browser only.":"There is no draft in this browser."} The page is showing its built-in content.`:store.draft?`Visitors still see the published page. Your draft is kept in this browser only.${date?` It starts from the content of ${esc(date)}.`:""}`:loading()?"The published content is on its way. This screen updates by itself.":bare?`The page is live with ${shows}. Each section appears on the page when you add its first item.`:`Visitors see the published content${date?` of ${esc(date)}`:""}. There is no draft in this browser.`,
+      actions:c.toolkits.length?`<a class="btn line small" href="${hrefOf("toolkits",NEW)}">${icon("plus")}Add a toolkit</a>`:"",
       body:`${notices()}<div class="m-cols2"><div>
         ${diff.length?`<section class="m-block"><h2 class="head">In your draft</h2>${store.error?`<p class="m-quiet">Compared with the built-in content, because the published content is not loaded.</p>`:""}<ul class="m-diff">${diff.map(d=>`<li><b class="${d.kind==="Removed"?"m-gone":""}">${d.kind}</b><span>${d.href?`<a href="${esc(d.href)}">${esc(d.title)}</a>`:esc(d.title)}</span><small>${esc(d.what)}</small></li>`).join("")}</ul></section>`:""}
-        <section class="m-block"><h2 class="head">Needs attention</h2>${todo.length?`<ul class="m-todo">${todo.map(t=>`<li><span class="head m-n">${t.n}</span><div><h3>${t.title}</h3><p>${t.why}</p><ul>${t.links.slice(0,MAX).map(x=>`<li><a class="link" href="${esc(x.href)}">${esc(x.name)}</a></li>`).join("")}${t.links.length>MAX?`<li>and ${t.links.length-MAX} more</li>`:""}</ul></div></li>`).join("")}</ul>`:`<p class="m-empty">Nothing needs attention. Every guide has a link, every prompt matches its blanks and every department has a toolkit.</p>`}</section>
+        ${bare?start+needs:needs+start}
         </div>
         <section class="m-block m-stock"><h2 class="head">Your content</h2>
-        <table><thead><tr><th scope="col">Kind</th><th scope="col">Items</th><th scope="col">On the page</th></tr></thead><tbody>${rows.map(([s,name,n,note,on])=>`<tr><th scope="row"><a href="${hrefOf(s)}">${name}</a>${note?`<small>${note}</small>`:""}</th><td>${n}</td><td>${on===null?"With toolkits":on?"Shown":"Hidden"}</td></tr>`).join("")}</tbody></table>
+        <table><thead><tr><th scope="col">Kind</th><th scope="col">Items</th><th scope="col">On the page</th></tr></thead><tbody>${rows.map(([k,name,n,note,state])=>`<tr><th scope="row"><a href="${hrefOf(k)}">${name}</a>${note?`<small>${note}</small>`:""}</th><td>${n}</td><td>${state}</td></tr>`).join("")}</tbody></table>
         <p><a class="link" href="${hrefOf("page")}">Choose what the page shows</a></p></section></div>`
     };
   }
@@ -2646,20 +1750,24 @@ const Manage = (()=>{
   }
   function rowsHtml(screen){
     const T=TYPES[screen], list=visible(screen), dept=screen==="departments";
-    if(!list.length) return items(screen).length?`<div class="m-empty"><p>No toolkit matches this search.</p><button type="button" class="link" data-m="clear">Show every toolkit</button></div>`:`<p class="m-empty">There are no ${T.one}s yet. Select "Add a ${T.one}" to write the first one.</p>`;
+    if(!list.length) return items(screen).length?`<div class="m-empty"><p>No toolkit matches this search.</p><button type="button" class="link" data-m="clear">Show every toolkit</button></div>`:`<p class="m-empty">There are no ${T.one}s yet. Select "${T.add}" to add the first one.</p>`;
     return `<div class="m-row m-heads" aria-hidden="true"><span>${T.cols[0]}</span><span>${T.cols[1]}</span><span>${T.cols[2]}</span><span></span></div><ol class="m-list">${list.map((x,i)=>{ const key=keyOf(screen,x), n=nameOf(x);
       return `<li class="m-row" data-id="${esc(key)}"><div class="m-main"><a href="${esc(hrefOf(screen,key))}"><span class="sr">Edit </span>${esc(n)}</a>${x.isNew?`<em>New</em>`:""}${T.sub(x)?`<small>${esc(T.sub(x))}</small>`:""}</div><div class="m-cell"><span class="sr">${T.cols[1]}: </span>${esc(T.a(x))}</div><div class="m-cell"><span class="sr">${T.cols[2]}: </span>${esc(T.b(x))}</div><div class="m-ops">${tool("up","up",`Move ${n} up`,!i)}${tool("down","dn",`Move ${n} down`,i===list.length-1)}${dept?"":tool("copy","copy",`Duplicate ${n}`)}${tool("del","trash",`Delete ${n}`)}</div></li>`; }).join("")}</ol>`;
   }
   const countText=()=>{ const n=visible("toolkits").length, all=kits().length; return n===all?plural(all,"toolkit"):`${n} of ${plural(all,"toolkit")}`; };
+  /* A list with nothing in it: what belongs here, and the way to begin. */
+  const emptyList=(screen,off)=>{ const T=TYPES[screen]; return `<div class="m-first"><div class="m-slide"><div><h2 class="head">${T.first}</h2><p>${T.is}${off?"":" The section appears on the page when you add the first one."}</p><a class="btn primary" href="${hrefOf(screen,NEW)}">${icon("plus")}${T.add}</a></div></div>
+    <section><h2 class="head">What you fill in</h2><dl>${T.fill.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></section></div>`; };
   function viewList(screen){
-    const T=TYPES[screen], hidden={toolkits:"toolkits",guides:"training","use-cases":"useCases"}[screen], off=hidden&&!sectionOn(hidden);
+    const T=TYPES[screen], section=SECTION_OF[screen], off=section&&!switchedOn(section), empty=section&&!items(screen).length;
     if(screen==="toolkits"&&ui.dept&&ui.dept!==EVERYONE&&!store.now.departments.some(d=>d.name===ui.dept)) ui.dept="";
     const text=`The page shows the ${T.key==="useCases"?"use cases":T.key} in this order. Select one to ${screen==="departments"?"rename":"edit"} it.`;
-    const secName=hidden&&SECTIONS.find(s=>s.id===hidden).name.toLowerCase();
-    return {title:SCREENS[screen],text:off?`The ${secName} section is off for now.`:text,actions:`<a class="btn primary small" href="${hrefOf(screen,NEW)}">${icon("plus")}Add a ${T.one}</a>`,
-      body:(off?`<div class="m-note"><b>Hidden on the page</b><p>The ${secName} section is off, so visitors do not see anything on this list. It stays hidden until you <a href="${hrefOf("page")}">turn it on in Page</a>.</p></div>`:"")+
-        (screen==="toolkits"&&items(screen).length?`<div class="m-bar"><div class="m-search">${icon("search")}<label class="sr" for="mSearch">Search the toolkits</label><input id="mSearch" type="search" value="${esc(ui.q)}" placeholder="Search the toolkits" autocomplete="off"></div><label class="sr" for="mDept">Show toolkits for</label><select id="mDept"><option value="">Every toolkit</option><option value="${EVERYONE}"${ui.dept===EVERYONE?" selected":""}>Shown to everyone</option>${store.now.departments.map(d=>`<option value="${esc(d.name)}"${ui.dept===d.name?" selected":""}>${esc(d.name)}</option>`).join("")}</select><p id="mCount" role="status">${countText()}</p></div>`:"")+
-        `<div id="mRows">${rowsHtml(screen)}</div>`};
+    const secName=section&&SECTIONS.find(x=>x.id===section).name.toLowerCase();
+    return {title:SCREENS[screen],text:off?`The ${secName} section is switched off.`:empty?"Nothing here yet.":text,actions:empty?"":`<a class="btn primary small" href="${hrefOf(screen,NEW)}">${icon("plus")}${T.add}</a>`,
+      body:(off?`<div class="m-note"><b>Hidden on the page</b><p>The ${secName} section is switched off, so visitors do not see it. It stays hidden until you <a href="${hrefOf("page")}">turn it on in Page</a>.</p></div>`:"")+
+        (empty?emptyList(screen,off):"")+
+        (screen==="toolkits"&&!empty?`<div class="m-bar"><div class="m-search">${icon("search")}<label class="sr" for="mSearch">Search the toolkits</label><input id="mSearch" type="search" value="${esc(ui.q)}" placeholder="Search the toolkits" autocomplete="off"></div><label class="sr" for="mDept">Show toolkits for</label><select id="mDept"><option value="">Every toolkit</option><option value="${EVERYONE}"${ui.dept===EVERYONE?" selected":""}>Shown to everyone</option>${store.now.departments.map(d=>`<option value="${esc(d.name)}"${ui.dept===d.name?" selected":""}>${esc(d.name)}</option>`).join("")}</select><p id="mCount" role="status">${countText()}</p></div>`:"")+
+        (empty?"":`<div id="mRows">${rowsHtml(screen)}</div>`)};
   }
   function paintRows(){ if(!$("mRows")) return; $("mRows").innerHTML=rowsHtml(ui.screen); const n=$("mCount"), t=countText(); if(n&&n.textContent!==t) n.textContent=t; }
 
@@ -2670,22 +1778,22 @@ const Manage = (()=>{
   const FORMS={
     toolkits:x=>{ const some=x.departments.length>0;
       return part("Basics","",field("title","Title",x.title)+field("summary","Summary",x.summary,{kind:"area",rows:2,help:"One sentence: what does this help someone do?"})+field("gives","What the person gets",x.gives,{help:"For example: A one-page brief"}))+
-      part("Who sees it","",`<fieldset id="mf-who" aria-describedby="mf-who-e"><legend class="sr">Who sees this toolkit</legend><label class="m-tick"><input type="radio" name="mWho" value="all"${some?"":" checked"}><span>Everyone</span></label><label class="m-tick"><input type="radio" name="mWho" value="some"${some?" checked":""}><span>Only the departments I choose</span></label><div class="m-boxes" id="mBoxes"${some?"":" hidden"} role="group" aria-label="Departments">${store.now.departments.map(d=>`<label class="m-tick"><input type="checkbox" data-dept="${esc(d.name)}"${x.departments.includes(d.name)?" checked":""}><span>${esc(d.name)}</span></label>`).join("")}</div>${errLine("mf-who")}</fieldset>`)+
+      part("Who sees it","",`<fieldset id="mf-who" aria-describedby="mf-who-e"><legend class="sr">Who sees this toolkit</legend><label class="m-tick"><input type="radio" name="mWho" value="all"${some?"":" checked"}><span>Everyone</span></label><label class="m-tick"><input type="radio" name="mWho" value="some"${some?" checked":""}><span>Only the departments I choose</span></label><div class="m-boxes" id="mBoxes"${some?"":" hidden"} role="group" aria-label="Departments">${store.now.departments.length?"":"<p>There are no departments yet. Add one under Departments first.</p>"}${store.now.departments.map(d=>`<label class="m-tick"><input type="checkbox" data-dept="${esc(d.name)}"${x.departments.includes(d.name)?" checked":""}><span>${esc(d.name)}</span></label>`).join("")}</div>${errLine("mf-who")}</fieldset>`)+
       part("Blanks","Each blank becomes a box that people fill in. The example appears as a hint.",`<ol class="m-blanks" id="mBlanks">${x.fields.map((f,i)=>blankRow(f,i)).join("")}</ol><button type="button" class="btn line small" data-m="addblank" id="mAddBlank">${icon("plus")}Add a blank</button>`)+
       part("Prompt","",field("prompt","Prompt text",x.prompt,{kind:"area",rows:12,cls:"m-tall",help:"Write a label in double braces where the answer goes, for example {{Your role}}."}))+
       part("Checks","",field("checks","Checks before using the result",x.checks.join("\n"),{kind:"area",rows:4,help:"One per line."})); },
     guides:x=>part("The guide","What people read on the page.",field("title","Title",x.title)+field("subtitle","Subtitle",x.subtitle)+field("description","Description",x.description,{kind:"area",rows:3})+`<label class="m-tick"><input type="checkbox" data-k="isNew"${x.isNew?" checked":""}><span>Mark as new</span></label>`)+
-      part("Where it leads","What people can open from it.",linkField(x.link,"The address of the full guide. Leave it empty until the guide is ready.")+field("toolkit","Toolkit to practice with",x.toolkit,{kind:"select",options:[["","None"],...(x.toolkit&&!kitById(x.toolkit)?[[x.toolkit,"Missing toolkit"]]:[]),...kits().map(t=>[t.id,t.title])]})),
+      part("Where it leads","What people can open from it.",linkField(x.link,"The address of the full guide. Leave it empty until the guide is ready.")+field("toolkit","Toolkit to practice with",x.toolkit,{help:kits().length?"":"There are no toolkits yet. You can choose one later.",kind:"select",options:[["","None"],...(x.toolkit&&!kitById(x.toolkit)?[[x.toolkit,"Missing toolkit"]]:[]),...kits().map(t=>[t.id,t.title])]})),
     departments:(x,isNew)=>{ const t=kits().filter(k=>k.departments.includes(x.name)).length, u=store.now.useCases.filter(k=>k.department===x.name).length, n=[t&&plural(t,"toolkit"),u&&plural(u,"use case")].filter(Boolean);
       return part("Name",isNew||!n.length?"":`A new name is also changed in the ${listText(n)} that ${t+u===1?"uses":"use"} it.`,field("name","Department",x.name)+field("short","Short name",x.short,{help:"Used where space is tight. Up to about 14 letters works best. Leave it empty to use the full name."})); },
-    "use-cases":x=>part("The use case","What people read on the page.",field("title","Title",x.title)+field("department","Department",x.department,{kind:"select",options:deptChoices(x.department)})+field("description","Description",x.description,{kind:"area",rows:3,help:"What it does, in plain language."}))+
-      part("Progress","How far it is, and where to open it.",field("status","Stage",x.status,{kind:"select",options:STAGES.map(s=>[s.n,`${s.n}: ${s.d.toLowerCase().replace(/amp/,"AMP")}`])})+linkField(x.link,"Leave it empty if there is nothing to open yet.")),
-    settings:x=>part("Opening screen","The first thing people see.",field("headline","Headline",x.headline)+field("tagline","Tagline",x.tagline,{kind:"area",rows:2})+field("intro","Introduction",x.intro,{kind:"area",rows:3})+field("film","Film address",x.film,{kind:"area",rows:2,help:"The direct https address of an .mp4 file. Leave it empty for no film.",extra:'inputmode="url" spellcheck="false"'}))+
-      part("Sections","Choose what the page shows. Hiding a section does not delete anything in it.",`<ul class="m-switches">${SECTIONS.map(s=>`<li><label for="ms-${s.id}">${esc(s.name)}</label><small id="ms-${s.id}-h"></small><span class="m-on" aria-hidden="true"></span><input type="checkbox" role="switch" id="ms-${s.id}" data-sec="${s.id}" aria-describedby="ms-${s.id}-h"${x.sections[s.id]?" checked":""}></li>`).join("")}</ul>`)
+    "use-cases":x=>part("The use case","What people read on the page.",field("title","Title",x.title)+field("department","Department",x.department,{help:store.now.departments.length?"":"There are no departments yet. You can choose one later.",kind:"select",options:deptChoices(x.department)})+field("description","Description",x.description,{kind:"area",rows:3,help:"What it does, in plain language."}))+
+      part("Progress","How far it is, and where to open it.",field("status","Stage",x.status,{kind:"select",options:STAGES.map(s=>[s.n,s.n])})+linkField(x.link,"Leave it empty if there is nothing to open yet.")),
+    settings:x=>part("Opening screen","The first thing people see.",field("headline","Headline",x.headline)+field("tagline","Tagline",x.tagline,{kind:"area",rows:2})+field("intro","Introduction",x.intro,{kind:"area",rows:2,help:"Optional. Leave it empty to show only the tagline."})+field("film","Film address",x.film,{kind:"area",rows:2,help:"The direct https address of an .mp4 file. Leave it empty for no film.",extra:'inputmode="url" spellcheck="false"'}))+
+      part("Sections","A section is on the page when its switch is on and it has something in it. Switching it off does not delete anything.",`<ul class="m-switches">${SECTIONS.map(s=>`<li><label for="ms-${s.id}">${esc(s.name)}</label><small id="ms-${s.id}-h"></small><span class="m-on" aria-hidden="true"></span><input type="checkbox" role="switch" id="ms-${s.id}" data-sec="${s.id}" aria-describedby="ms-${s.id}-h"${x.sections[s.id]?" checked":""}></li>`).join("")}</ul>`)
   };
   const PREVIEW={
     toolkits:()=>`<aside class="m-view" aria-label="Preview of the finished prompt"><div class="m-view-head"><h2 class="head">Finished prompt</h2><div class="m-seg" role="group" aria-label="Show the blanks as">${[[true,"Examples"],[false,"Labels"]].map(([v,n])=>`<button type="button" data-m="fill" data-v="${v}" aria-pressed="${ui.filled===v}">${n}</button>`).join("")}</div></div><div class="m-prompt" id="mPrompt" tabindex="0" role="region" aria-label="Prompt text"></div><button type="button" class="link" data-m="copyprompt">${icon("copy")}Copy this prompt to test it</button></aside>`,
-    settings:()=>`<aside class="m-view" aria-label="Preview of the opening screen"><div class="m-view-head"><h2 class="head">Preview</h2></div><div class="m-opening"><div class="m-open-in"><div class="m-open-top"><b>GE Vernova</b><span id="mpNav"></span></div><div class="m-open-copy"><p class="head" id="mpHead"></p><p id="mpTag"></p><p id="mpIntro"></p></div></div></div><p class="m-film" id="mpFilm"></p></aside>`
+    settings:()=>`<aside class="m-view" aria-label="Preview of the opening screen"><div class="m-view-head"><h2 class="head">Preview</h2></div><div class="m-opening"><div class="m-open-in"><div class="m-open-top"><b>GE Vernova</b><span id="mpNav"></span></div><div class="m-open-copy"><p class="head" id="mpHead"></p><p id="mpTag"></p><p id="mpIntro"></p><p class="m-open-do" id="mpDo"></p></div></div></div><p class="m-film" id="mpFilm"></p></aside>`
   };
   function viewForm(type,key){
     const S=type==="settings", T=TYPES[type], isNew=!S&&key===NEW;
@@ -2812,7 +1920,7 @@ const Manage = (()=>{
       else if(n==="all") add("mf-name","\"All\" is reserved for the full list. Choose another name.");
       else if(store.now.departments.some(d=>d.name!==key&&d.name.toLowerCase()===n)) add("mf-name",`There is already a department named "${o.name}".`);
     }
-    if(type==="use-cases"&&!o.department) add("mf-department","Choose a department.");
+    if(type==="use-cases"&&!o.department&&store.now.departments.length) add("mf-department","Choose a department.");
     if("link" in o&&o.link&&o.link!==item.link&&!URL_OK.test(o.link)) add("mf-link","The link must start with https:// or http:// and have no spaces.");
     if(type==="settings"){
       if(!o.headline) add("mf-headline","Add a headline.");
@@ -2850,13 +1958,15 @@ const Manage = (()=>{
       root.querySelectorAll("[data-m=fill]").forEach(b=>b.setAttribute("aria-pressed",String(ui.filled)===b.dataset.v));
     }
     if(ui.form.type==="settings"){
-      const o=readForm(), c=store.now, n={toolkits:c.toolkits.length,training:c.guides.length,useCases:c.useCases.length}, one={toolkits:"toolkit",training:"guide",useCases:"use case"};
-      $("mpHead").textContent=o.headline||"Your headline"; $("mpTag").textContent=o.tagline; $("mpIntro").textContent=o.intro;
-      $("mpNav").innerHTML=SECTIONS.filter(s=>o.sections[s.id]).map(s=>`<span>${esc(s.name)}</span>`).join("");
-      $("mpFilm").textContent=!o.film?"No film. The still background is shown.":safeFilm(o.film)?"The film plays behind the text. This preview shows the still background.":"This film address cannot be used yet. It must start with https://.";
-      SECTIONS.forEach(s=>{ const on=o.sections[s.id], el=$("ms-"+s.id), has=n[s.id];
-        el.parentNode.querySelector(".m-on").textContent=on?"Shown":"Hidden";
-        $(`ms-${s.id}-h`).textContent=s.id==="connect"?"The form where people send you an idea.":s.id==="useCases"&&!on?`Hidden until you turn it on.${has?` It holds ${plural(has,"use case")}.`:""}`:has?`${isAre(has,one[s.id])} in it.`:`There are no ${one[s.id]}s yet, so the section ${on?"is":"would be"} empty.`; });
+      const o=readForm(), one={toolkits:"toolkit",training:"guide",useCases:"use case"}, on=id=>o.sections[id]&&(!one[id]||sectionCount(id)>0);
+      const spans=l=>l.filter(Boolean).map(x=>`<span>${x}</span>`).join("");
+      $("mpHead").textContent=o.headline||"Your headline"; $("mpTag").textContent=o.tagline; $("mpTag").hidden=!o.tagline; $("mpIntro").textContent=o.intro; $("mpIntro").hidden=!o.intro;
+      $("mpNav").innerHTML=spans([on("toolkits")&&"Toolkits",on("useCases")&&"Use cases",on("training")&&"Training",on("connect")&&"Share an idea","Chat on Teams"]);
+      $("mpDo").innerHTML=spans([on("toolkits")&&"Open a toolkit",on("connect")&&"Share your idea"]); $("mpDo").hidden=!$("mpDo").innerHTML; $("mpDo").classList.add("m-lead");
+      $("mpFilm").textContent=!o.film?"No film. The page shows its evergreen background.":safeFilm(o.film)?"The film plays behind the text. This preview shows a still background.":"This film address cannot be used yet. It must start with https://.";
+      SECTIONS.forEach(({id})=>{ const n=sectionCount(id), w=one[id];
+        $("ms-"+id).parentNode.querySelector(".m-on").textContent=!o.sections[id]?"Hidden":on(id)?"Shown":"Empty";
+        $(`ms-${id}-h`).textContent=!w?"The form where people send you an idea.":!o.sections[id]?`Hidden until you turn it on. ${n?`It holds ${plural(n,w)}.`:`There are no ${w}s yet.`}`:n?`${isAre(n,w)} in it.`:`Empty for now. It appears on the page when you add the first ${w}.`; });
     }
   }
   /* The prompt with each blank replaced by its example or its label. */
@@ -2911,7 +2021,7 @@ const Manage = (()=>{
   }
   function paintSide(){
     ui.names=store.now.departments.map(d=>d.name);
-    const c=store.now, n=changes().length, on=!!store.draft, count={toolkits:c.toolkits.length,guides:c.guides.length,departments:c.departments.length,"use-cases":sectionOn("useCases")?c.useCases.length:"Hidden"};
+    const c=store.now, n=changes().length, on=!!store.draft, count={departments:c.departments.length}; for(const k in SECTION_OF){ const x=stateOf(SECTION_OF[k]); count[k]=x==="Shown"?items(k).length:x; }
     root.querySelectorAll("[data-nav]").forEach(a=>{ const k=a.dataset.nav; k===ui.screen?a.setAttribute("aria-current",ui.id?"true":"page"):a.removeAttribute("aria-current"); const s=a.querySelector("small"); if(s) s.textContent=own(count,k)?count[k]:""; });
     const text=on?(n?`Draft with ${plural(n,"change")}`:"Draft"):"No draft";
     $("mState").textContent=text; $("mState").className=store.error?"m-warn":on?"m-lit":""; $("mMini").textContent=!on?"":n?plural(n,"change"):"Draft";
@@ -2994,13 +2104,13 @@ const Manage = (()=>{
     // Only what changed since the form opened is written, so two open tabs do not undo each other.
     const start=JSON.parse(form.start), now=S?store.now.settings:form.key&&find(type,form.key), newer=!!now&&!same(now,form.item);
     const {edits,clash}=type==="toolkits"&&now?mergeToolkit(start,o,now):{edits:Object.fromEntries(Object.entries(o).filter(([k,v])=>!same(v,start[k])))}; delete o.only;
-    const said=(kept,odd)=>toast(`Saved to your draft.${!newer?"":odd?" The prompt and its blanks had also changed somewhere else and no longer match. Open the toolkit and check it.":clash?" The same part of the prompt had also changed somewhere else. Your version was kept.":` Newer changes to ${S?"these settings":"this "+TYPES[type].one} were kept too.`}${note(kept)}`);
+    const said=(kept,odd,extra)=>toast(`Saved to your draft.${!newer?"":odd?" The prompt and its blanks had also changed somewhere else and no longer match. Open the toolkit and check it.":clash?" The same part of the prompt had also changed somewhere else. Your version was kept.":` Newer changes to ${S?"these settings":"this "+TYPES[type].one} were kept too.`}${kept===true&&extra?extra:""}${note(kept)}`);
     if(S){
       ui.form=null;
       const kept=commit(d=>{ const {sections,...rest}=edits; Object.assign(d.settings,rest); if(sections) SECTIONS.forEach(s=>{ if(sections[s.id]!==start.sections[s.id]) d.settings.sections[s.id]=sections[s.id]; }); });
       $("mHead").focus({preventScroll:true}); said(kept); return;
     }
-    const before=new Set(items(type).map(x=>keyOf(type,x)));
+    const before=new Set(items(type).map(x=>keyOf(type,x))), section=SECTION_OF[type], was=section&&sectionOn(section);
     Object.assign(ui,{screen:type,id:"",more:"",href:hrefOf(type),form:null}); address(ui.href);
     const kept=commit(d=>{ const list=d[TYPES[type].key], i=list.findIndex(x=>keyOf(type,x)===form.key);
       if(!form.key||i<0){ list.push(type==="departments"?{name:o.name,short:o.short}:{...o,id:form.key}); return; }
@@ -3008,7 +2118,7 @@ const Manage = (()=>{
       if(type==="departments"&&edits.name){ d.toolkits.forEach(t=>{ t.departments=t.departments.map(n=>n===form.key?edits.name:n); }); d.useCases.forEach(u=>{ if(u.department===form.key) u.department=edits.name; }); } });
     const key=type==="departments"?(now?edits.name||form.key:o.name):form.key||[...items(type)].reverse().map(x=>x.id).find(k=>!before.has(k));
     if(type==="toolkits"&&!visible(type).some(t=>t.id===key)){ ui.q=ui.dept=""; render(); }
-    toTop(); focusRow(key); said(kept,type==="toolkits"&&kitById(key)&&mismatch(kitById(key)));
+    toTop(); focusRow(key); said(kept,type==="toolkits"&&kitById(key)&&mismatch(kitById(key)),section&&!was&&sectionOn(section)?` The ${SECTIONS.find(x=>x.id===section).name} section is on the page once you publish.`:"");
   }
   function move(screen,key,by){
     if(tooEarly()) return; const list=visible(screen), i=list.findIndex(x=>keyOf(screen,x)===key), next=list[i+by]; if(i<0||!next) return; const nextKey=keyOf(screen,next);
